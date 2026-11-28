@@ -2,7 +2,7 @@ import { Equals, IsEmpty, IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Matches
 import { Transform, Type } from 'class-transformer'
 import type { QuoteServiceType } from '../entities/quote-request.entity'
 
-const SERVICE_TYPES: QuoteServiceType[] = ['cati-ges', 'tarimsal-sulama', 'ev-sarj', 'diger']
+const SERVICE_TYPES: QuoteServiceType[] = ['cati-ges', 'tarimsal-sulama', 'ev-sarj', 'trafo-isletme', 'diger']
 
 export class CreateQuoteRequestDto {
   @IsString()

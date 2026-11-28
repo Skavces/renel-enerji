@@ -1,6 +1,6 @@
 import { Column, CreateDateColumn, Entity, Index, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
 
-export type QuoteServiceType = 'cati-ges' | 'tarimsal-sulama' | 'ev-sarj' | 'diger'
+export type QuoteServiceType = 'cati-ges' | 'tarimsal-sulama' | 'ev-sarj' | 'trafo-isletme' | 'diger'
 export type QuoteStatus = 'new' | 'contacted' | 'won' | 'lost'
 
 @Entity('quote_requests')

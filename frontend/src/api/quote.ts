@@ -6,7 +6,7 @@ export interface QuoteFormData {
   name: string
   phone: string
   city?: string
-  serviceType: 'cati-ges' | 'tarimsal-sulama' | 'ev-sarj' | 'diger'
+  serviceType: 'cati-ges' | 'tarimsal-sulama' | 'ev-sarj' | 'trafo-isletme' | 'diger'
   monthlyBill?: number
   message?: string
   kvkkConsent: boolean

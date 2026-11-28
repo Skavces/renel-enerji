@@ -7,6 +7,7 @@ const SERVICE_TYPES = [
   { value: 'cati-ges', label: 'Çatı Tipi GES' },
   { value: 'tarimsal-sulama', label: 'Tarımsal Sulama GES' },
   { value: 'ev-sarj', label: 'EV Şarj İstasyonu' },
+  { value: 'trafo-isletme', label: 'Trafo İşletme Sorumluluğu' },
   { value: 'diger', label: 'Diğer' },
 ]
 

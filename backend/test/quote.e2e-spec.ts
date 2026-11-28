@@ -37,6 +37,7 @@ describe('Quote requests (e2e)', () => {
 
   afterAll(async () => {
     await ds.getRepository(QuoteRequest).delete({ serviceType: 'cati-ges' })
+    await ds.getRepository(QuoteRequest).delete({ serviceType: 'trafo-isletme' })
     await app.close()
   })
 
@@ -62,6 +63,16 @@ describe('Quote requests (e2e)', () => {
       .post('/api/quote')
       .send({ ...VALID_BODY, phone: '123' })
       .expect(400)
+  })
+
+  it('accepts the trafo-isletme service type and stores it', async () => {
+    const res = await request(server)
+      .post('/api/quote')
+      .send({ ...VALID_BODY, serviceType: 'trafo-isletme', monthlyBill: undefined })
+      .expect(201)
+
+    const saved = await ds.getRepository(QuoteRequest).findOne({ where: { id: res.body.id } })
+    expect(saved?.serviceType).toBe('trafo-isletme')
   })
 
   it('rejects an unknown service type', async () => {

@@ -15,6 +15,7 @@ const SERVICE_LABELS = {
   'cati-ges': 'Çatı Tipi GES',
   'tarimsal-sulama': 'Tarımsal Sulama GES',
   'ev-sarj': 'EV Şarj İstasyonu',
+  'trafo-isletme': 'Trafo İşletme Sorumluluğu',
   diger: 'Diğer',
 }
 
