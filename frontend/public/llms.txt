@@ -1,6 +1,6 @@
 # RenEl Enerji Mühendislik
 
-RenEl Enerji Mühendislik, Soma/Manisa merkezli bir güneş enerjisi mühendislik firmasıdır. GES kurulum, ısı pompası, bakım onarım, elektrik altyapı bakımı ve proje danışmanlığı hizmetleri sunmaktadır.
+RenEl Enerji Mühendislik, Soma/Manisa merkezli bir güneş enerjisi mühendislik firmasıdır. GES kurulum, ısı pompası, bakım onarım, elektrik altyapı bakımı, trafo işletme sorumluluğu ve proje danışmanlığı hizmetleri sunmaktadır.
 
 ## Sayfalar
 
@@ -22,7 +22,9 @@ RenEl Enerji Mühendislik, Soma/Manisa merkezli bir güneş enerjisi mühendisli
 - [Isı Pompası Sistemleri](https://renelenerji.com/hizmetler/isi-pompasi)
 - [GES Bakım & Onarım](https://renelenerji.com/hizmetler/ges-bakim-onarim)
 - [Elektrik Altyapı Bakımı](https://renelenerji.com/hizmetler/elektrik-altyapi-bakimi)
+- [Trafo İşletme Sorumluluğu](https://renelenerji.com/hizmetler/trafo-isletme-sorumlulugu)
 - [Proje Danışmanlığı](https://renelenerji.com/hizmetler/proje-danismanlik)
+- [Enerji Danışmanlığı](https://renelenerji.com/hizmetler/enerji-danismanlik)
 
 ## İçerik
 

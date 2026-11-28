@@ -16,6 +16,7 @@ const STATIC_URLS = [
   { loc: '/hizmetler/isi-pompasi', priority: '0.7', changefreq: 'monthly' },
   { loc: '/hizmetler/ges-bakim-onarim', priority: '0.7', changefreq: 'monthly' },
   { loc: '/hizmetler/elektrik-altyapi-bakimi', priority: '0.7', changefreq: 'monthly' },
+  { loc: '/hizmetler/trafo-isletme-sorumlulugu', priority: '0.7', changefreq: 'monthly' },
   { loc: '/hizmetler/proje-danismanlik', priority: '0.7', changefreq: 'monthly' },
   { loc: '/hizmetler/enerji-danismanlik', priority: '0.7', changefreq: 'monthly' },
   { loc: '/kurumsal', priority: '0.8', changefreq: 'monthly' },
