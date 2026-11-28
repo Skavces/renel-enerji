@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Droplets, Home, Battery, Car, ThermometerSun, Wrench, Zap, ClipboardList, FileBarChart, ArrowRight } from 'lucide-react'
+import { Droplets, Home, Battery, Car, ThermometerSun, ShieldCheck, Wrench, Zap, ClipboardList, FileBarChart, ArrowRight } from 'lucide-react'
 import { waLink } from '../lib/whatsapp'
 
 const categories = [
@@ -77,7 +77,7 @@ const categories = [
     label: 'Bakım & Onarım',
     labelShort: 'Bakım & Onarım',
     description:
-      'Kurulu GES sistemlerinizin verim kaybı yaşamaması için düzenli saha takibi, arıza tespiti ve onarım hizmetleri sunuyoruz. Panel temizliğinden trafo ve pano bakımına, AG/OG dağıtım şebekesi onarımına kadar eksiksiz bir bakım hizmeti sağlıyoruz.',
+      'Kurulu GES sistemlerinizin verim kaybı yaşamaması için düzenli saha takibi, arıza tespiti ve onarım hizmetleri sunuyoruz. Panel temizliğinden performans analizine kadar eksiksiz bir bakım hizmeti sağlıyoruz.',
     services: [
       {
         icon: Wrench,
@@ -89,6 +89,15 @@ const categories = [
         ring: 'ring-2 ring-[#448834]/30',
         waMessage: 'Merhaba, GES bakım ve onarım hizmeti hakkında bilgi almak istiyorum. Sistemim için periyodik bakım teklifi alabilir miyim?',
       },
+    ],
+  },
+  {
+    id: 'elektrik-yg',
+    label: 'Elektrik & Yüksek Gerilim',
+    labelShort: 'Elektrik & YG',
+    description:
+      'Kendi trafosu veya OG tesisi bulunan işletmeler için işletme sorumluluğu ve mühendislik gözetimi. Trafo, OG hücre, koruma ve topraklama sistemlerinin güvenli işletilmesi için EMO belgeli elektrik mühendisimizle çalışıyoruz.',
+    services: [
       {
         icon: Zap,
         title: 'Elektrik Altyapı Bakımı',
@@ -98,6 +107,16 @@ const categories = [
         photo: '/elektrik-altyapi-bakimi.webp',
         ring: 'ring-2 ring-[#448834]/30',
         waMessage: 'Merhaba, trafo, pano ve elektrik altyapısı bakım onarım hizmeti hakkında bilgi almak istiyorum.',
+      },
+      {
+        icon: ShieldCheck,
+        title: 'Trafo İşletme Sorumluluğu',
+        slug: 'trafo-isletme-sorumlulugu',
+        description: 'OG/YG tesisiniz için EMO belgeli mühendisle trafo işletme sorumluluğu ve mühendislik gözetimi.',
+        features: ['Trafo & OG hücre denetimi', 'Manevra ve enerji kesme-verme', 'Dönemsel durum raporu'],
+        photo: '/trafo-isletme-sorumlulugu.webp',
+        ring: 'ring-2 ring-[#448834]/30',
+        waMessage: 'Merhaba, trafo işletme sorumluluğu hizmeti hakkında bilgi almak istiyorum. Tesisimde kendi trafom var; trafo gücü, ilçe ve mevcut sorumlu durumunu paylaşıp teklif alabilir miyim?',
       },
     ],
   },

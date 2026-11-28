@@ -76,6 +76,7 @@ const homeSchema = {
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Bağ Evi Depolamalı GES' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Elektrikli Araç Şarj İstasyonu' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Isı Pompası Sistemleri' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Trafo İşletme Sorumluluğu' } },
         ],
       },
       areaServed: ['Soma', 'Manisa', 'İzmir', 'Balıkesir'],

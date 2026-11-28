@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Droplets, Home, Battery, Car, ThermometerSun, Wrench, Zap, ClipboardList, FileBarChart, ArrowRight, CheckCircle } from 'lucide-react'
+import { Droplets, Home, Battery, Car, ThermometerSun, ShieldCheck, Wrench, Zap, ClipboardList, FileBarChart, ArrowRight, CheckCircle } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import SEO from '../components/SEO'
 import { waLink } from '../lib/whatsapp'
@@ -124,6 +124,12 @@ const categories = [
         photo: '/ges-bakim-onarim.webp',
         waMessage: 'Merhaba, GES bakım ve onarım hizmeti hakkında bilgi almak istiyorum. Sistemim için periyodik bakım teklifi alabilir miyim?',
       },
+    ],
+  },
+  {
+    id: 'elektrik-yg',
+    label: 'Elektrik & Yüksek Gerilim',
+    services: [
       {
         icon: Zap,
         title: 'Elektrik Altyapı Bakımı',
@@ -140,6 +146,23 @@ const categories = [
         ],
         photo: '/elektrik-altyapi-bakimi.webp',
         waMessage: 'Merhaba, trafo, pano ve elektrik altyapısı bakım onarım hizmeti hakkında bilgi almak istiyorum.',
+      },
+      {
+        icon: ShieldCheck,
+        title: 'Trafo İşletme Sorumluluğu',
+        slug: 'trafo-isletme-sorumlulugu',
+        description:
+          'Kendi trafosu veya OG hücresi bulunan tesisler için işletme sorumluluğunu EMO belgeli elektrik mühendisimiz üstlenir. Tesisin denetimi, manevra düzeni, topraklama testlerinin takibi ve enerji sağlayan kuruluşla teknik koordinasyon mühendislik gözetiminde yürür; durum, dönemsel raporla kayda geçer. Hizmet bölgemiz Soma ve Manisa\'dır.',
+        features: [
+          'Trafo ve OG hücreleri için işletme sorumluluğu',
+          'Yönetmeliğe uygun periyodik saha denetimi',
+          'Tek hat şeması ve manevra yönergeleri',
+          'Topraklama testlerinin takibi ve koruma sistemi kontrolü',
+          'Enerji sağlayan kuruluşla teknik muhatap olma',
+          'Dönemsel durum raporu ve kayıt düzeni',
+        ],
+        photo: '/trafo-isletme-sorumlulugu.webp',
+        waMessage: 'Merhaba, trafo işletme sorumluluğu hizmeti hakkında bilgi almak istiyorum. Tesisimde kendi trafom var; trafo gücü, ilçe ve mevcut sorumlu durumunu paylaşıp teklif alabilir miyim?',
       },
     ],
   },
@@ -195,7 +218,7 @@ const hizmetlerJsonLd = {
   name: 'Hizmetler | RenEl Enerji Mühendislik',
   url: 'https://renelenerji.com/hizmetler',
   description:
-    'Güneş enerjisi hizmetlerimiz: tarımsal sulama GES, çatı ve arazi tipi GES, bağ evi depolamalı GES, elektrikli araç şarj istasyonu, ısı pompası, GES bakım onarım, elektrik altyapı bakımı, proje danışmanlığı ve enerji danışmanlığı.',
+    'Güneş enerjisi hizmetlerimiz: tarımsal sulama GES, çatı ve arazi tipi GES, bağ evi depolamalı GES, elektrikli araç şarj istasyonu, ısı pompası, GES bakım onarım, elektrik altyapı bakımı, trafo işletme sorumluluğu, proje danışmanlığı ve enerji danışmanlığı.',
   mainEntity: {
     '@type': 'ItemList',
     itemListElement: allServices.map((s, i) => ({
@@ -219,7 +242,7 @@ export default function Hizmetler() {
     <>
       <SEO
         title="GES Kurulum, Bakım & Danışmanlık Hizmetleri | Soma Manisa"
-        description="Soma ve Manisa'da güneş enerjisi hizmetleri: tarımsal sulama GES, çatı ve arazi tipi GES, bağ evi depolamalı GES, EV şarj istasyonu, ısı pompası, GES bakım onarım, elektrik altyapı bakımı, proje ve enerji danışmanlığı."
+        description="Soma ve Manisa'da güneş enerjisi hizmetleri: tarımsal sulama GES, çatı ve arazi tipi GES, bağ evi depolamalı GES, EV şarj istasyonu, ısı pompası, GES bakım onarım, elektrik altyapı bakımı, trafo işletme sorumluluğu, proje ve enerji danışmanlığı."
         jsonLd={hizmetlerJsonLd}
       />
       <PageHeader title="Hizmetler" />

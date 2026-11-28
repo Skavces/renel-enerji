@@ -74,7 +74,7 @@ const fieldProjects = [
 const activityAreas = [
   { icon: Sun, text: 'Güneş enerjisi santralleri ve EPC hizmetleri' },
   { icon: ClipboardCheck, text: 'Teknik müşavirlik, işveren mühendisliği ve kalite kontrol' },
-  { icon: Zap, text: 'OG/YG tesisleri ve trafo işletme sorumluluğu' },
+  { icon: Zap, text: 'OG/YG tesisleri ve trafo işletme sorumluluğu', to: '/hizmetler/trafo-isletme-sorumlulugu' },
   { icon: Wrench, text: 'GES işletme, bakım, izleme ve arıza yönetimi' },
   { icon: FileText, text: 'Enerji mevzuatı, resmi kurum ve yatırım danışmanlığı' },
   { icon: Factory, text: 'Elektrik proje, taahhüt ve enerji altyapısı' },
@@ -245,7 +245,7 @@ export default function Kurumsal() {
           </div>
           {/* 7 madde: lg'de 4+3 (12 kolonlu grid), sm'de 2'li + son kart tam genişlik */}
           <ul className="grid sm:grid-cols-2 lg:grid-cols-12 gap-5">
-            {activityAreas.map(({ icon, text }, i) => {
+            {activityAreas.map(({ icon, text, to }, i) => {
               const Icon = icon
               const span = i < 4 ? 'lg:col-span-3' : 'lg:col-span-4'
               const last = i === activityAreas.length - 1 ? 'sm:max-lg:col-span-2' : ''
@@ -253,7 +253,15 @@ export default function Kurumsal() {
                 <li key={text} className={`${span} ${last}`}>
                   <div className="flex lg:flex-col items-start gap-4 lg:gap-3 h-full p-6 bg-white rounded-2xl border border-gray-100 hover:border-[#448834]/30 hover:shadow-md transition-all">
                     <Icon size={20} aria-hidden="true" className="text-[#448834] shrink-0 mt-0.5 lg:mt-0" />
-                    <p className="font-bold text-gray-900 text-sm leading-snug">{text}</p>
+                    <p className="font-bold text-gray-900 text-sm leading-snug">
+                      {to ? (
+                        <Link to={to} className="hover:text-[#448834] focus-visible:text-[#448834]">
+                          {text}
+                        </Link>
+                      ) : (
+                        text
+                      )}
+                    </p>
                   </div>
                 </li>
               )

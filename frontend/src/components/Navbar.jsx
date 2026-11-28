@@ -23,7 +23,13 @@ const hizmetlerDropdown = [
     category: 'Bakım & Onarım',
     items: [
       { label: 'GES Bakım & Onarım', to: '/hizmetler/ges-bakim-onarim' },
+    ],
+  },
+  {
+    category: 'Elektrik & YG',
+    items: [
       { label: 'Elektrik Altyapı Bakımı', to: '/hizmetler/elektrik-altyapi-bakimi' },
+      { label: 'Trafo İşletme Sorumluluğu', to: '/hizmetler/trafo-isletme-sorumlulugu' },
     ],
   },
   {
@@ -125,7 +131,7 @@ export default function Navbar() {
                 <div
                   key={l.to}
                   ref={dropdownRef}
-                  className="relative"
+                  className="h-24 flex items-center"
                   onMouseEnter={openDropdown}
                   onMouseLeave={scheduleClose}
                 >
@@ -148,14 +154,12 @@ export default function Navbar() {
                   {/* Dropdown panel */}
                   {dropdownOpen && (
                     <div
-                      className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-2xl shadow-xl border border-gray-100 p-4 min-w-56 z-50"
+                      className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-max max-w-[calc(100vw-3rem)] z-50"
                       onMouseEnter={openDropdown}
                       onMouseLeave={scheduleClose}
                     >
-                      {/* Arrow */}
-                      <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-l border-t border-gray-100 rotate-45" />
-
-                      <div className="flex gap-6">
+                      <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-4">
+                      <div className="flex flex-wrap gap-x-6 gap-y-4">
                         {l.dropdown.map((group) => (
                           <div key={group.category}>
                             <p className="text-[10px] font-bold text-[#448834] uppercase tracking-widest mb-2 px-1">
@@ -180,6 +184,7 @@ export default function Navbar() {
                             </ul>
                           </div>
                         ))}
+                      </div>
                       </div>
                     </div>
                   )}
