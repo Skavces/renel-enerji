@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { X, Send, Loader2, MessageCircle, Star, Zap, Droplets, Car, Wifi, Battery, ThermometerSun, Wrench, ClipboardList, FileBarChart } from 'lucide-react'
+import { X, Send, Loader2, MessageCircle, Star, Zap, Droplets, Car, Wifi, Battery, ThermometerSun, ShieldCheck, Wrench, ClipboardList, FileBarChart } from 'lucide-react'
 import { sendChatMessage, generateWhatsappSummary, submitChatRating, trackChatOpen } from '../api/chat'
 import { WA_NUMBER, waLink } from '../lib/whatsapp'
 
@@ -18,6 +18,7 @@ const QUICK_REPLIES = [
   { label: 'Isı Pompası', desc: 'GES destekli ısıtma ve soğutma', icon: ThermometerSun, value: 'Isı pompası ile ısıtma-soğutma sistemi hakkında bilgi almak istiyorum.' },
   { label: 'GES Bakım & Onarım', desc: 'Mevcut sistem bakım ve arıza onarımı', icon: Wrench, value: 'Mevcut GES sistemimin bakım ve onarımı hakkında bilgi almak istiyorum.' },
   { label: 'Elektrik Altyapı Bakımı', desc: 'Trafo, pano, AG/OG şebeke bakımı', icon: Wifi, value: 'Trafo, pano ve elektrik altyapısı bakım onarımı hakkında bilgi almak istiyorum.' },
+  { label: 'Trafo İşletme Sorumluluğu', desc: 'OG/YG tesisleri için sorumlu mühendis', icon: ShieldCheck, value: 'Kendi trafom için işletme sorumluluğu (sorumlu mühendis) hizmeti hakkında bilgi almak istiyorum.' },
   { label: 'Proje Danışmanlığı', desc: 'Fizibilite, yatırım analizi, mevzuat', icon: ClipboardList, value: 'GES yatırımı için proje danışmanlığı ve fizibilite analizi hakkında bilgi almak istiyorum.' },
   { label: 'Enerji Danışmanlığı', desc: 'Fatura kontrolü, reaktif ceza, risk analizi', icon: FileBarChart, value: 'Enerji danışmanlığı hizmetleriniz hakkında bilgi almak istiyorum. Elektrik faturası ve reaktif enerji kontrolü konusunda görüşmek istiyorum.' },
 ]
