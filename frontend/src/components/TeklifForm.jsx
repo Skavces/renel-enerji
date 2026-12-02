@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { CheckCircle2, Loader2 } from 'lucide-react'
 import { submitQuoteRequest } from '../api/quote'
 import { waLink } from '../lib/whatsapp'
@@ -45,6 +45,7 @@ const INITIAL_FORM = {
 // Hem TeklifModal içinde hem Iletisim sayfasında gömülü olarak kullanılır.
 // onSuccess: modal kabuğunun otomatik kapanabilmesi için opsiyonel geri çağrı.
 export default function TeklifForm({ onSuccess }) {
+  const uid = useId()
   const [form, setForm] = useState(INITIAL_FORM)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -112,11 +113,13 @@ export default function TeklifForm({ onSuccess }) {
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label className={LABEL_CLASS}>Ad Soyad *</label>
+          <label htmlFor={`${uid}-name`} className={LABEL_CLASS}>Ad Soyad *</label>
           <input
             type="text"
             required
             maxLength={120}
+            id={`${uid}-name`}
+            name="name"
             value={form.name}
             onChange={e => setForm({ ...form, name: e.target.value })}
             className={INPUT_CLASS}
@@ -125,10 +128,12 @@ export default function TeklifForm({ onSuccess }) {
           />
         </div>
         <div>
-          <label className={LABEL_CLASS}>Telefon *</label>
+          <label htmlFor={`${uid}-phone`} className={LABEL_CLASS}>Telefon *</label>
           <input
             type="tel"
             required
+            id={`${uid}-phone`}
+            name="phone"
             value={form.phone}
             onChange={e => setForm({ ...form, phone: handlePhoneInput(e.target.value) })}
             className={INPUT_CLASS}
@@ -138,10 +143,12 @@ export default function TeklifForm({ onSuccess }) {
           />
         </div>
         <div>
-          <label className={LABEL_CLASS}>İl / İlçe</label>
+          <label htmlFor={`${uid}-city`} className={LABEL_CLASS}>İl / İlçe</label>
           <input
             type="text"
             maxLength={120}
+            id={`${uid}-city`}
+            name="city"
             value={form.city}
             onChange={e => setForm({ ...form, city: e.target.value })}
             className={INPUT_CLASS}
@@ -149,9 +156,11 @@ export default function TeklifForm({ onSuccess }) {
           />
         </div>
         <div>
-          <label className={LABEL_CLASS}>Hangi hizmet? *</label>
+          <label htmlFor={`${uid}-serviceType`} className={LABEL_CLASS}>Hangi hizmet? *</label>
           <select
             required
+            id={`${uid}-serviceType`}
+            name="serviceType"
             value={form.serviceType}
             onChange={e => setForm({ ...form, serviceType: e.target.value })}
             className={INPUT_CLASS}
@@ -164,12 +173,14 @@ export default function TeklifForm({ onSuccess }) {
       </div>
 
       <div>
-        <label className={LABEL_CLASS}>Aylık elektrik faturanız (TL)</label>
+        <label htmlFor={`${uid}-monthlyBill`} className={LABEL_CLASS}>Aylık elektrik faturanız (TL)</label>
         <input
           type="number"
           inputMode="numeric"
           min={0}
           max={1000000}
+          id={`${uid}-monthlyBill`}
+          name="monthlyBill"
           value={form.monthlyBill}
           onChange={e => setForm({ ...form, monthlyBill: e.target.value })}
           className={INPUT_CLASS}
@@ -178,8 +189,10 @@ export default function TeklifForm({ onSuccess }) {
       </div>
 
       <div>
-        <label className={LABEL_CLASS}>Mesajınız</label>
+        <label htmlFor={`${uid}-message`} className={LABEL_CLASS}>Mesajınız</label>
         <textarea
+          id={`${uid}-message`}
+          name="message"
           value={form.message}
           onChange={e => setForm({ ...form, message: e.target.value })}
           className={`${INPUT_CLASS} resize-none`}

@@ -69,8 +69,11 @@ function PublicLayout() {
   const closeChatTimerRef = useRef(null)
   const closeTeklifTimerRef = useRef(null)
 
-  // Mobilde yüzen butonlar açılışta tam metinli görünüp kısa süre sonra ikona küçülür
-  const [fabExpanded, setFabExpanded] = useState(true)
+  // Yüzen butonlar: mobilde (<640px) ilk boyamadan itibaren yalnız ikon (collapsed);
+  // masaüstünde etiket zaten CSS'te hep görünür, 3 sn sonra class düşer (görsel değişim yok).
+  const [fabExpanded, setFabExpanded] = useState(
+    () => typeof window !== 'undefined' && !window.matchMedia('(max-width: 639px)').matches,
+  )
   useEffect(() => {
     const timer = setTimeout(() => setFabExpanded(false), 3000)
     return () => clearTimeout(timer)
