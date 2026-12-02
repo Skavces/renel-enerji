@@ -1,7 +1,10 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCircle, Award, Wrench, HeartHandshake, Leaf, BarChart3, ArrowRight, ArrowUpRight, MapPin, Sun, ClipboardCheck, Zap, FileText, Factory } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import SEO from '../components/SEO'
+import { fetchProjects } from '../api/projects'
+import { SERVICES, SITE_URL, orgRef } from '../lib/site'
 
 const values = [
   {
@@ -37,10 +40,11 @@ const values = [
 ]
 
 
-const stats = [
-  { value: '9+', label: 'Tamamlanan Proje' },
+const buildStats = (projectCount) => [
+  // false = yüklenemedi: madde hiç basılmaz
+  ...(projectCount === false ? [] : [{ value: projectCount ?? '—', label: 'Tamamlanan Proje' }]),
   { value: '25 Yıl', label: 'Panel Garantisi' },
-  { value: '4', label: 'Hizmet Alanı' },
+  { value: String(SERVICES.length), label: 'Hizmet Alanı' },
   { value: '0₺', label: 'Keşif Ücreti' },
 ]
 
@@ -94,29 +98,19 @@ const collagePhotos = [
 ]
 
 export default function Kurumsal() {
+  const [projectCount, setProjectCount] = useState(null)
+  useEffect(() => {
+    fetchProjects().then((p) => setProjectCount(p.length)).catch(() => setProjectCount(false))
+  }, [])
+  const stats = buildStats(projectCount)
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
-    url: 'https://renelenerji.com/kurumsal',
+    url: `${SITE_URL}/kurumsal`,
     name: 'Kurumsal | RenEl Enerji Mühendislik',
     description: 'RenEl Enerji Mühendislik hakkında. Elektrik-Elektronik Mühendisi liderliğinde, Soma/Manisa\'da anahtar teslim güneş enerjisi çözümleri sunan mühendislik firması.',
-    mainEntity: {
-      '@type': 'Organization',
-      name: 'RenEl Enerji Mühendislik',
-      url: 'https://renelenerji.com',
-      logo: 'https://renelenerji.com/renel-logo.svg',
-      telephone: '+90-554-379-60-04',
-      email: 'mertcan.yilmaz@renelenerji.com',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Kurtuluş, İnkılap Sk. no:4 D:J',
-        addressLocality: 'Soma',
-        addressRegion: 'Manisa',
-        postalCode: '45500',
-        addressCountry: 'TR',
-      },
-      knowsAbout: ['Güneş Enerjisi Sistemleri', 'GES Kurulumu', 'Tarımsal Sulama GES', 'Off-Grid Sistemler', 'EV Şarj İstasyonu'],
-    },
+    about: orgRef(),
   }
 
   return (

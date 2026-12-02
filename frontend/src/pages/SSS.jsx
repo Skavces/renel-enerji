@@ -20,11 +20,9 @@ function FaqItem({ faq, isOpen, onToggle }) {
           className={`text-[#448834] shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
         />
       </button>
-      {isOpen && (
-        <div className="px-6 pb-6 border-t border-gray-50">
-          <p className="text-gray-600 leading-relaxed pt-4 whitespace-pre-line">{faq.answer}</p>
-        </div>
-      )}
+      <div hidden={!isOpen} className="px-6 pb-6 border-t border-gray-50">
+        <p className="text-gray-600 leading-relaxed pt-4 whitespace-pre-line">{faq.answer}</p>
+      </div>
     </div>
   )
 }

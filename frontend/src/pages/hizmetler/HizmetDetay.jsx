@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react'
-import { useParams, Link, Navigate } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import { Droplets, Home, Battery, Car, ThermometerSun, ShieldCheck, Wrench, Zap, ClipboardList, FileBarChart, CheckCircle, ChevronRight, ChevronDown, ArrowRight } from 'lucide-react'
 import PageHeader from '../../components/PageHeader'
 import SEO from '../../components/SEO'
+import NotFound from '../NotFound'
+import { truncate } from '../../lib/truncate'
 import { waLink } from '../../lib/whatsapp'
 import { buildServiceJsonLd } from '../../lib/serviceJsonLd'
 
@@ -341,7 +343,7 @@ export default function HizmetDetay() {
     container.scrollLeft = chip.offsetLeft - container.offsetWidth / 2 + chip.offsetWidth / 2
   }, [slug])
 
-  if (!service) return <Navigate to="/hizmetler" replace />
+  if (!service) return <NotFound />
 
   const Icon = service.icon
 
@@ -351,7 +353,7 @@ export default function HizmetDetay() {
     <>
       <SEO
         title={service.seoTitle ?? service.title}
-        description={service.seoDescription ?? `${service.subtitle} ${service.description}`.slice(0, 160)}
+        description={service.seoDescription ?? truncate(`${service.subtitle} ${service.description}`)}
         image={`https://renelenerji.com${service.photo}`}
         jsonLd={jsonLd}
       />

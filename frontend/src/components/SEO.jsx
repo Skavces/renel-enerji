@@ -1,9 +1,8 @@
 import { Helmet } from 'react-helmet-async'
 import { useLocation } from 'react-router-dom'
 import { serializeJsonLd } from '../lib/jsonLd'
+import { SITE_URL, SITE_NAME } from '../lib/site'
 
-const SITE_NAME = 'RenEl Enerji Mühendislik'
-const SITE_URL = 'https://renelenerji.com'
 const DEFAULT_IMAGE = 'https://renelenerji.com/og-image.webp'
 const DEFAULT_DESC =
   "Soma/Manisa'da güneş enerjisi mühendislik hizmetleri. GES kurulum, bakım onarım, elektrik altyapı bakımı, EV şarj istasyonu ve proje danışmanlığı."
@@ -14,10 +13,13 @@ export default function SEO({
   image = DEFAULT_IMAGE,
   type = 'website',
   noindex = false,
+  notFound = false,
   jsonLd,
 }) {
   const { pathname } = useLocation()
-  const canonical = `${SITE_URL}${pathname}`
+  // küçük harf, çift slash tekleştir, sondaki slash at (kök hariç)
+  const path = pathname.toLowerCase().replace(/\/{2,}/g, '/').replace(/(.)\/$/, '$1')
+  const canonical = `${SITE_URL}${path}`
   const fullTitle = title
     ? `${title} | ${SITE_NAME}`
     : `Soma GES Kurulumu | ${SITE_NAME}`
@@ -28,6 +30,7 @@ export default function SEO({
       <meta name="description" content={description} />
       <link rel="canonical" href={canonical} />
       {noindex && <meta name="robots" content="noindex,nofollow" />}
+      {notFound && <meta name="prerender-status-code" content="404" />}
 
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:locale" content="tr_TR" />

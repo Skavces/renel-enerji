@@ -3,33 +3,14 @@ import PageHeader from '../components/PageHeader'
 import SEO from '../components/SEO'
 import TeklifForm from '../components/TeklifForm'
 import { WA_NUMBER } from '../lib/whatsapp'
+import { EMAIL, HOURS, SITE_URL, orgRef } from '../lib/site'
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: 'RenEl Enerji Mühendislik',
-  url: 'https://renelenerji.com',
-  telephone: '+90-554-379-60-04',
-  email: 'mertcan.yilmaz@renelenerji.com',
-  image: 'https://renelenerji.com/og-image.webp',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Kurtuluş, İnkılap Sk. no:4 D:J',
-    addressLocality: 'Soma',
-    addressRegion: 'Manisa',
-    postalCode: '45500',
-    addressCountry: 'TR',
-  },
-  geo: { '@type': 'GeoCoordinates', latitude: 39.188, longitude: 27.613 },
-  openingHoursSpecification: [
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], opens: '08:00', closes: '18:00' },
-  ],
-  contactPoint: {
-    '@type': 'ContactPoint',
-    telephone: '+90-554-379-60-04',
-    contactType: 'customer service',
-    availableLanguage: 'Turkish',
-  },
+  '@type': 'ContactPage',
+  name: 'İletişim | RenEl Enerji Mühendislik',
+  url: `${SITE_URL}/iletisim`,
+  about: orgRef(),
 }
 
 export default function Iletisim() {
@@ -79,13 +60,13 @@ export default function Iletisim() {
             </a>
 
             <a
-              href="mailto:mertcan.yilmaz@renelenerji.com"
+              href={`mailto:${EMAIL}`}
               className="flex items-center gap-5 bg-white border border-gray-200 hover:border-[#448834]/40 rounded-2xl p-7 transition-all border-b-4 border-b-[#f5ce31]"
             >
               <Mail size={26} className="text-[#448834] shrink-0" />
-              <div>
+              <div className="min-w-0">
                 <p className="text-sm text-gray-400 font-medium mb-1">E-posta</p>
-                <p className="font-semibold text-gray-800">mertcan.yilmaz@renelenerji.com</p>
+                <p className="font-semibold text-gray-800 break-all">{EMAIL}</p>
               </div>
             </a>
 
@@ -93,8 +74,8 @@ export default function Iletisim() {
               <Clock size={26} className="text-[#448834] shrink-0" />
               <div>
                 <p className="text-sm text-gray-400 font-medium mb-1">Çalışma Saatleri</p>
-                <p className="font-semibold text-gray-800">Pzt – Cmt: 08:00 – 18:00</p>
-                <p className="text-gray-500 text-sm mt-0.5">Pazar: Randevuya göre</p>
+                <p className="font-semibold text-gray-800">{HOURS.text}</p>
+                <p className="text-gray-500 text-sm mt-0.5">{HOURS.sundayText}</p>
               </div>
             </div>
           </div>

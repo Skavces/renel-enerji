@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
+import { fetchProjects } from '../api/projects'
+import { SERVICES } from '../lib/site'
 
-const stats = [
-  { value: 100, suffix: '+', label: 'Mutlu Müşteri', sub: 'tamamlanan proje' },
-  { value: 25, suffix: ' Yıl', label: 'Panel Garantisi', sub: 'üretici garantisi' },
-  { value: 8, suffix: '', label: 'Hizmet Alanı', sub: 'farklı çözüm' },
-]
+// Prerender'da animasyon yok: ara sayılar cache'lenmesin, doğrudan gerçek değer basılır.
+const isPrerender = typeof navigator !== 'undefined' && /Prerender|HeadlessChrome/i.test(navigator.userAgent)
 
+// value null = henüz yüklenmedi (gerçek kullanıcıda 0, prerender'da '—'; animasyon başlamaz)
 function Counter({ value, suffix }) {
   const [count, setCount] = useState(0)
   const ref = useRef()
   const started = useRef(false)
 
   useEffect(() => {
+    if (value == null || isPrerender) return
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !started.current) {
@@ -33,14 +34,28 @@ function Counter({ value, suffix }) {
     return () => observer.disconnect()
   }, [value])
 
+  const shown = isPrerender ? value : value == null ? 0 : count
+
   return (
     <span ref={ref} className="text-4xl sm:text-5xl font-bold text-[#448834] font-['Rajdhani']">
-      {count}{suffix}
+      {shown == null ? '—' : `${shown}${suffix}`}
     </span>
   )
 }
 
 export default function Stats() {
+  const [projectCount, setProjectCount] = useState(null)
+  useEffect(() => {
+    // false = yüklenemedi: kart hiç basılmaz (sahte rakam / kalıcı '—' yok)
+    fetchProjects().then((p) => setProjectCount(p.length)).catch(() => setProjectCount(false))
+  }, [])
+
+  const stats = [
+    ...(projectCount === false ? [] : [{ value: projectCount, suffix: '', label: 'Tamamlanan Proje', sub: 'yayınlanan referans' }]),
+    { value: 25, suffix: ' Yıl', label: 'Panel Garantisi', sub: 'üretici garantisi' },
+    { value: SERVICES.length, suffix: '', label: 'Hizmet Alanı', sub: 'farklı çözüm' },
+  ]
+
   return (
     <section className="relative z-10 -mt-24 pb-6 px-6">
       <div className="max-w-5xl mx-auto">
@@ -51,7 +66,7 @@ export default function Stats() {
           </div>
 
           {/* Stats */}
-          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3">
+          <div className={`relative z-10 grid grid-cols-1 ${stats.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
             {stats.map(({ value, suffix, label, sub }, i) => (
               <div
                 key={label}

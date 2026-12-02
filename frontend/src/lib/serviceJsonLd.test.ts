@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buildServiceJsonLd } from './serviceJsonLd'
+import { orgRef } from './site'
 
 const base = {
   slug: 'ornek-hizmet',
@@ -28,7 +29,7 @@ describe('buildServiceJsonLd', () => {
     expect(service.serviceType).toBe('Örnek Hizmet')
     expect(service.image).toBe('https://renelenerji.com/ornek.webp')
     expect(service.url).toBe('https://renelenerji.com/hizmetler/ornek-hizmet')
-    expect(service.provider).toMatchObject({ '@type': 'Organization', name: 'RenEl Enerji Mühendislik' })
+    expect(service.provider).toEqual(orgRef())
     expect(service.areaServed).toMatchObject({ '@type': 'Place', name: 'Soma, Manisa, Türkiye' })
   })
 

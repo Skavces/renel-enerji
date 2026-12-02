@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Mail, MapPin } from 'lucide-react'
 import { WA_NUMBER } from '../lib/whatsapp'
+import { EMAIL, SOCIAL } from '../lib/site'
 
 
 export default function Footer() {
@@ -21,7 +22,7 @@ export default function Footer() {
             </p>
             <div className="flex gap-3">
               <a
-                href="https://www.instagram.com/renelenerjimuhendislik/"
+                href={SOCIAL.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 flex items-center justify-center transition-all hover:opacity-70"
@@ -32,7 +33,7 @@ export default function Footer() {
                 </svg>
               </a>
               <a
-                href="https://www.facebook.com/p/RenEl-Enerji-M%C3%BChendislik-61578891790441/"
+                href={SOCIAL.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 flex items-center justify-center transition-all hover:opacity-70"
@@ -89,9 +90,9 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:mertcan.yilmaz@renelenerji.com" className="flex items-center gap-3 text-sm hover:text-[#f5ce31] transition-colors">
+                <a href={`mailto:${EMAIL}`} className="flex items-center gap-3 text-sm hover:text-[#f5ce31] transition-colors">
                   <Mail size={15} className="text-[#f5ce31] shrink-0" />
-                  mertcan.yilmaz@renelenerji.com
+                  {EMAIL}
                 </a>
               </li>
             </ul>
@@ -102,7 +103,7 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} RenEl Enerji Mühendislik. Tüm hakları saklıdır.</p>
           <div className="flex items-center gap-6">
             <Link to="/kvkk" className="text-xs hover:text-[#f5ce31] transition-colors">KVKK Aydınlatma Metni</Link>
-            <p className="text-xs">Tasarım & Kodlama <a href="https://selimkavaklicesme.com" target="_blank" rel="noopener noreferrer" className="text-[#f5ce31] hover:text-[#448834] transition-colors">Selim Kavaklıçeşme</a></p>
+            <p className="text-xs">Tasarım & Kodlama <a href="https://selimkavaklicesme.com" target="_blank" rel="nofollow noopener noreferrer" className="text-[#f5ce31] hover:text-[#448834] transition-colors">Selim Kavaklıçeşme</a></p>
           </div>
         </div>
       </div>

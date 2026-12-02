@@ -3,6 +3,7 @@ import { Droplets, Home, Battery, Car, ThermometerSun, ShieldCheck, Wrench, Zap,
 import PageHeader from '../components/PageHeader'
 import SEO from '../components/SEO'
 import { waLink } from '../lib/whatsapp'
+import { orgRef } from '../lib/site'
 
 const categories = [
   {
@@ -230,7 +231,7 @@ const hizmetlerJsonLd = {
         description: s.description,
         image: `https://renelenerji.com${s.photo}`,
         url: `https://renelenerji.com/hizmetler/${s.slug}`,
-        provider: { '@type': 'Organization', name: 'RenEl Enerji Mühendislik', url: 'https://renelenerji.com' },
+        provider: orgRef(),
         areaServed: { '@type': 'Place', name: 'Soma, Manisa, Türkiye' },
       },
     })),

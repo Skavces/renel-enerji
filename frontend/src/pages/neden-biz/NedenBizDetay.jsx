@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react'
-import { useParams, Link, Navigate } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import { Award, Wrench, Leaf, BarChart3, HeartHandshake, CheckCircle, ChevronRight } from 'lucide-react'
 import PageHeader from '../../components/PageHeader'
 import SEO from '../../components/SEO'
+import NotFound from '../NotFound'
+import { truncate } from '../../lib/truncate'
 import { waLink } from '../../lib/whatsapp'
 
 const pages = [
@@ -143,7 +145,7 @@ export default function NedenBizDetay() {
     container.scrollLeft = chip.offsetLeft - container.offsetWidth / 2 + chip.offsetWidth / 2
   }, [slug])
 
-  if (!page) return <Navigate to="/" replace />
+  if (!page) return <NotFound />
 
   const Icon = page.icon
 
@@ -160,7 +162,7 @@ export default function NedenBizDetay() {
     <>
       <SEO
         title={page.title}
-        description={`${page.subtitle} ${page.description}`.slice(0, 160)}
+        description={truncate(`${page.subtitle} ${page.description}`)}
         jsonLd={jsonLd}
       />
       <PageHeader
@@ -256,7 +258,7 @@ export default function NedenBizDetay() {
                     <Icon size={11} />
                     NEDEN RenEl?
                   </span>
-                  <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-tight">{page.subtitle}</h1>
+                  <p className="text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-tight">{page.subtitle}</p>
                 </div>
               </div>
 

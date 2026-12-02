@@ -1,4 +1,4 @@
-const SITE_URL = 'https://renelenerji.com'
+import { SITE_URL, orgRef } from './site'
 
 export interface ServiceJsonLdInput {
   slug: string
@@ -24,7 +24,7 @@ export function buildServiceJsonLd(service: ServiceJsonLdInput) {
       description: service.description,
       image: `${SITE_URL}${service.photo}`,
       url,
-      provider: { '@type': 'Organization', name: 'RenEl Enerji Mühendislik', url: SITE_URL },
+      provider: orgRef(),
       areaServed: { '@type': 'Place', name: 'Soma, Manisa, Türkiye' },
     },
     {

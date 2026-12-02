@@ -5,7 +5,7 @@ import SEO from '../components/SEO'
 export default function NotFound() {
   return (
     <>
-      <SEO title="Sayfa Bulunamadı" noindex />
+      <SEO title="Sayfa Bulunamadı" noindex notFound />
       <div className="min-h-screen flex flex-col items-center justify-center px-4 bg-white -mt-16">
         <div className="text-center max-w-lg">
           <div className="flex justify-center mb-6">

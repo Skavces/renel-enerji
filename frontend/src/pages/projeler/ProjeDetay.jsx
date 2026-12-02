@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, CheckCircle2, X, Play, Zap } from 'lucide-react'
 import PageHeader from '../../components/PageHeader'
 import { ProjeDetaySkeleton } from '../../components/Skeletons'
@@ -7,6 +7,10 @@ import LoadError from '../../components/LoadError'
 import { fetchProjectBySlug, mediaUrl } from '../../api/projects'
 import SEO from '../../components/SEO'
 import { waLink } from '../../lib/whatsapp'
+import { isNotFound } from '../../lib/apiError'
+import { truncate } from '../../lib/truncate'
+import { SITE_URL, orgRef } from '../../lib/site'
+import NotFound from '../NotFound'
 
 export default function ProjeDetay() {
   const { slug } = useParams()
@@ -15,6 +19,15 @@ export default function ProjeDetay() {
   const [error, setError] = useState(null)
   const [current, setCurrent] = useState(0)
   const [lightbox, setLightbox] = useState(null)
+  const [prevSlug, setPrevSlug] = useState(slug)
+
+  // Slug değişince eski project/error ile bir kare bile render etme (yanlış NotFound flaşı)
+  if (slug !== prevSlug) {
+    setPrevSlug(slug)
+    setProject(null)
+    setError(null)
+    setLoading(true)
+  }
 
   function load() {
     setLoading(true)
@@ -32,7 +45,7 @@ export default function ProjeDetay() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug])
 
-  if (loading || (error && error.status !== 404)) {
+  if (loading || (error && !isNotFound(error))) {
     return (
       <>
         <PageHeader title="Proje Detayı" parent={{ label: 'Projelerimiz', to: '/projelerimiz' }} />
@@ -45,19 +58,7 @@ export default function ProjeDetay() {
     )
   }
 
-  if (error || !project) {
-    return (
-      <>
-        <PageHeader title="Proje Bulunamadı" parent={{ label: 'Projelerimiz', to: '/projelerimiz' }} />
-        <div className="py-32 text-center">
-          <p className="text-gray-500 mb-4">Bu proje bulunamadı veya kaldırıldı.</p>
-          <Link to="/projelerimiz" className="text-[#448834] font-semibold hover:underline">
-            Tüm projelere dön
-          </Link>
-        </div>
-      </>
-    )
-  }
+  if (error || !project) return <NotFound />
 
   const media = [...(project.media || [])].filter(m => m.type !== 'thumbnail').sort((a, b) => a.sortOrder - b.sortOrder)
   const item = media[current] || null
@@ -83,18 +84,19 @@ export default function ProjeDetay() {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: project.name,
-    description: projectDesc.slice(0, 160),
+    description: truncate(projectDesc),
     image: coverImg,
-    url: `https://renelenerji.com/projelerimiz/${slug}`,
-    author: { '@type': 'Organization', name: 'RenEl Enerji Mühendislik', url: 'https://renelenerji.com' },
-    publisher: { '@type': 'Organization', name: 'RenEl Enerji Mühendislik', url: 'https://renelenerji.com' },
+    url: `${SITE_URL}/projelerimiz/${slug}`,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/projelerimiz/${slug}` },
+    author: orgRef(),
+    publisher: orgRef(),
   }
 
   return (
     <>
       <SEO
         title={project.name}
-        description={projectDesc.slice(0, 160)}
+        description={truncate(projectDesc)}
         image={coverImg}
         jsonLd={jsonLd}
       />

@@ -1,12 +1,13 @@
 import PageHeader from '../components/PageHeader'
 import SEO from '../components/SEO'
+import { EMAIL } from '../lib/site'
 
 const SECTIONS = [
   {
     title: '1. Veri Sorumlusu',
     body: `6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca kişisel verileriniz, veri sorumlusu sıfatıyla RenEl Enerji Mühendislik ("Şirket") tarafından aşağıda açıklanan kapsamda işlenmektedir.
 
-İletişim: mertcan.yilmaz@renelenerji.com`,
+İletişim: ${EMAIL}`,
   },
   {
     title: '2. İşlenen Kişisel Veriler',
@@ -31,7 +32,7 @@ Sitemizde üyelik bulunmamaktadır. WhatsApp üzerinden kurduğunuz iletişim Wh
     title: '5. Haklarınız',
     body: `KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını öğrenme, eksik veya yanlış işlenmişse düzeltilmesini isteme, silinmesini veya yok edilmesini talep etme ve işlemenin sonuçlarına itiraz etme haklarına sahipsiniz.
 
-Taleplerinizi mertcan.yilmaz@renelenerji.com adresine iletebilirsiniz; başvurunuz en geç 30 gün içinde sonuçlandırılır.`,
+Taleplerinizi ${EMAIL} adresine iletebilirsiniz; başvurunuz en geç 30 gün içinde sonuçlandırılır.`,
   },
 ]
 

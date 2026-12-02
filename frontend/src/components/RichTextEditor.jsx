@@ -273,7 +273,7 @@ export default function RichTextEditor({ value, onChange }) {
 
   const editor = useEditor({
     extensions: [
-      StarterKit.configure({ heading: { levels: [1, 2, 3] } }),
+      StarterKit.configure({ heading: { levels: [2, 3] } }),
       Underline,
       TextStyle,
       FontSize,
@@ -297,7 +297,7 @@ export default function RichTextEditor({ value, onChange }) {
       if (!ctx.editor) return {
         isBold: false, isItalic: false, isUnderline: false, isStrike: false,
         isLink: false, isBulletList: false, isOrderedList: false,
-        isH1: false, isH2: false, isH3: false,
+        isH2: false, isH3: false,
         isAlignLeft: false, isAlignCenter: false, isAlignRight: false, isAlignJustify: false,
         canUndo: false, canRedo: false,
         fontFamily: '', fontSize: '', textColor: '#000000',
@@ -310,7 +310,6 @@ export default function RichTextEditor({ value, onChange }) {
         isLink: ctx.editor.isActive('link'),
         isBulletList: ctx.editor.isActive('bulletList'),
         isOrderedList: ctx.editor.isActive('orderedList'),
-        isH1: ctx.editor.isActive('heading', { level: 1 }),
         isH2: ctx.editor.isActive('heading', { level: 2 }),
         isH3: ctx.editor.isActive('heading', { level: 3 }),
         isAlignLeft: ctx.editor.isActive({ textAlign: 'left' }),
@@ -396,14 +395,12 @@ export default function RichTextEditor({ value, onChange }) {
         <Dropdown
           label="Normal"
           selected={
-            editorState.isH1 ? 'Başlık 1'
-            : editorState.isH2 ? 'Başlık 2'
+            editorState.isH2 ? 'Başlık 2'
             : editorState.isH3 ? 'Başlık 3'
             : undefined
           }
           options={[
             { label: 'Normal', value: '0' },
-            { label: 'Başlık 1', value: '1' },
             { label: 'Başlık 2', value: '2' },
             { label: 'Başlık 3', value: '3' },
           ]}

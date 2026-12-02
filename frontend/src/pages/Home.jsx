@@ -6,80 +6,59 @@ import WhyUs from '../components/WhyUs'
 import HowItWorks from '../components/HowItWorks'
 import LogoMarquee from '../components/LogoMarquee'
 import SEO from '../components/SEO'
-import { WA_NUMBER } from '../lib/whatsapp'
+import { ADDRESS, AREA_SERVED, EMAIL, GEO, HOURS, ORG_ID, PHONE, SERVICES, SITE_NAME, SITE_URL, SOCIAL } from '../lib/site'
 
 const homeSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'WebSite',
-      '@id': 'https://renelenerji.com/#website',
-      name: 'RenEl Enerji Mühendislik',
-      url: 'https://renelenerji.com',
+      '@id': `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
       inLanguage: 'tr-TR',
-      publisher: { '@id': 'https://renelenerji.com/#organization' },
-    },
-    {
-      '@type': 'Organization',
-      '@id': 'https://renelenerji.com/#organization',
-      name: 'RenEl Enerji Mühendislik',
-      url: 'https://renelenerji.com',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://renelenerji.com/renel-logo.svg',
-      },
-      telephone: `+${WA_NUMBER}`,
-      email: 'info@renelenerji.com',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Soma',
-        addressRegion: 'Manisa',
-        addressCountry: 'TR',
-      },
-      sameAs: ['https://www.renelenerji.com'],
+      publisher: { '@id': ORG_ID },
     },
     {
       '@type': 'LocalBusiness',
-      '@id': 'https://renelenerji.com/#localbusiness',
-      name: 'RenEl Enerji Mühendislik',
+      '@id': ORG_ID,
+      name: SITE_NAME,
       description:
         "Soma/Manisa'da güneş enerjisi mühendislik hizmetleri. Tarımsal sulama GES, çatı ve arazi tipi GES, depolamalı GES, EV şarj istasyonu kurulum ve danışmanlık.",
-      url: 'https://renelenerji.com',
-      telephone: `+${WA_NUMBER}`,
-      email: 'info@renelenerji.com',
-      logo: 'https://renelenerji.com/renel-logo.svg',
-      image: 'https://renelenerji.com/og-image.webp',
+      url: SITE_URL,
+      telephone: PHONE,
+      email: EMAIL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/renel-logo.svg`,
+      },
+      image: `${SITE_URL}/og-image.webp`,
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Soma',
-        addressLocality: 'Soma',
-        addressRegion: 'Manisa',
-        addressCountry: 'TR',
+        streetAddress: ADDRESS.street,
+        addressLocality: ADDRESS.locality,
+        addressRegion: ADDRESS.region,
+        postalCode: ADDRESS.postalCode,
+        addressCountry: ADDRESS.country,
       },
       geo: {
         '@type': 'GeoCoordinates',
-        latitude: 39.188,
-        longitude: 27.613,
+        latitude: GEO.latitude,
+        longitude: GEO.longitude,
       },
       openingHoursSpecification: {
         '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '09:00',
-        closes: '18:00',
+        dayOfWeek: HOURS.days,
+        opens: HOURS.opens,
+        closes: HOURS.closes,
       },
+      sameAs: Object.values(SOCIAL),
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Güneş Enerjisi Hizmetleri',
-        itemListElement: [
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Tarımsal Sulama GES' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Çatı ve Arazi Tipi GES' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Bağ Evi Depolamalı GES' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Elektrikli Araç Şarj İstasyonu' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Isı Pompası Sistemleri' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Trafo İşletme Sorumluluğu' } },
-        ],
+        itemListElement: SERVICES.map(({ name }) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
       },
-      areaServed: ['Soma', 'Manisa', 'İzmir', 'Balıkesir'],
+      areaServed: AREA_SERVED,
     },
   ],
 }
