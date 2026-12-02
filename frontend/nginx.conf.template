@@ -12,6 +12,16 @@ map $http_user_agent $is_bot {
     "~*whatsapp"                  1;
     "~*telegrambot"               1;
     "~*discordbot"                1;
+    "~*oai-searchbot"             1;
+    "~*chatgpt-user"              1;
+    "~*claude-searchbot"          1;
+    "~*claude-user"               1;
+    "~*perplexitybot"             1;
+    "~*perplexity-user"           1;
+    "~*applebot"                  1;
+    "~*adsbot-google"             1;
+    "~*google-inspectiontool"     1;
+    "~*googleother"               1;
     "~*Prerender"                 0;
 }
 
@@ -23,6 +33,11 @@ map $is_bot $prerender_limit_key {
     1 $binary_remote_addr;
 }
 limit_req_zone $prerender_limit_key zone=prerender:1m rate=1r/s;
+
+# Disk cache for prerendered bot responses. Zone is named prerender_cache
+# because shared-memory zone names must be unique across limit_req and
+# proxy_cache ("prerender" is taken above).
+proxy_cache_path /var/cache/nginx/prerender keys_zone=prerender_cache:10m max_size=200m inactive=24h;
 
 # Restore real client IP from Cloudflare
 #
@@ -81,6 +96,11 @@ server {
     index index.html;
 
     server_tokens off;
+
+    # /index.html → / (301). Server-level `if` uyguluyoruz, `location = /index.html`
+    # DEGIL: try_files'in /index.html'e ic yonlendirmesi onu tekrar yakalayip
+    # sonsuz 301 dongusu yaratir. $request_uri orijinal istegi tasir.
+    if ($request_uri ~ ^/index\.html(\?|$)) { return 301 /; }
 
     # TLS terminates at Cloudflare; nginx listens on plain 8080, so an
     # absolute redirect would leak "http://host:8080/..." to clients.
@@ -194,6 +214,13 @@ server {
         include /etc/nginx/snippets/security-headers.conf;
     }
 
+    # Gercek 404: SPA fallback'ine (index.html) dusmesin. Eslesmeyen /.well-known/*
+    # ve uzantili metin/veri dosyalari (ornegin /llms-full.txt) 404 doner. Yeni
+    # location'larda add_header YOK: server seviyesindeki guvenlik basliklari
+    # ancak location kendi add_header'ini tanimlamazsa miras alinir.
+    location ^~ /.well-known/ { return 404; }
+    location ~* \.(txt|xml|json|map)$ { try_files $uri =404; }
+
     location ~* \.(js|css|woff2|woff|ttf|ico|svg)$ {
         expires 1y;
         add_header Cache-Control "public, immutable";
@@ -213,12 +240,23 @@ server {
     }
 
     location / {
+        # Sondaki eğik çizgi → 301 (/hizmetler/ → /hizmetler)
+        rewrite ^/(.+)/$ /$1 permanent;
         limit_req zone=prerender burst=20 nodelay;
         limit_req_status 429;
+        # proxy_cache `if` icinde gecersiz; location seviyesinde olmasi zararsiz
+        # (yalnizca proxy_pass'li bot dali cache'e girer, try_files dali girmez).
+        proxy_cache prerender_cache;
+        proxy_cache_key $request_uri;
+        proxy_cache_valid 200 12h;
+        proxy_cache_valid 404 10m;
+        proxy_cache_use_stale error timeout updating;
+        proxy_cache_background_update on;
         if ($is_bot = 1) {
             proxy_pass http://prerender:3000/${PRERENDER_ORIGIN}$request_uri;
             break;
         }
-        try_files $uri $uri/ /index.html;
+        # `$uri/` yok: gercek dist klasorlerinde (/assets) rewrite ile 301 dongusu yaratir
+        try_files $uri /index.html;
     }
 }

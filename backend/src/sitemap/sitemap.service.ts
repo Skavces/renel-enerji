@@ -6,33 +6,34 @@ import { BlogPost } from '../blog/entities/blog-post.entity'
 import { Project } from '../projects/entities/project.entity'
 import { PublicCacheService } from '../common/public-cache.service'
 
+// priority/changefreq Google tarafından yok sayılıyor; statik URL'lere sahte lastmod da eklenmez
 const STATIC_URLS = [
-  { loc: '/', priority: '1.0', changefreq: 'weekly' },
-  { loc: '/hizmetler', priority: '0.9', changefreq: 'monthly' },
-  { loc: '/hizmetler/sulama', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/hizmetler/cati-arazi', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/hizmetler/bag-evi', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/hizmetler/ev-sarj', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/hizmetler/isi-pompasi', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/hizmetler/ges-bakim-onarim', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/hizmetler/elektrik-altyapi-bakimi', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/hizmetler/trafo-isletme-sorumlulugu', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/hizmetler/proje-danismanlik', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/hizmetler/enerji-danismanlik', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/kurumsal', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/projelerimiz', priority: '0.8', changefreq: 'weekly' },
-  { loc: '/referanslar', priority: '0.7', changefreq: 'weekly' },
-  { loc: '/blog', priority: '0.8', changefreq: 'weekly' },
-  { loc: '/sss', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/tasarruf-hesaplayici', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/iletisim', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/kvkk', priority: '0.3', changefreq: 'yearly' },
-  { loc: '/neden-biz/muhendislik-altyapisi', priority: '0.6', changefreq: 'monthly' },
-  { loc: '/neden-biz/anahtar-teslim-hizmet', priority: '0.6', changefreq: 'monthly' },
-  { loc: '/neden-biz/surdurulebilir-enerji', priority: '0.6', changefreq: 'monthly' },
-  { loc: '/neden-biz/verimlilik-odakli', priority: '0.6', changefreq: 'monthly' },
-  { loc: '/neden-biz/yerel-ve-guvenilir', priority: '0.6', changefreq: 'monthly' },
-  { loc: '/neden-biz/onayli-ekipmanlar', priority: '0.6', changefreq: 'monthly' },
+  '/',
+  '/hizmetler',
+  '/hizmetler/sulama',
+  '/hizmetler/cati-arazi',
+  '/hizmetler/bag-evi',
+  '/hizmetler/ev-sarj',
+  '/hizmetler/isi-pompasi',
+  '/hizmetler/ges-bakim-onarim',
+  '/hizmetler/elektrik-altyapi-bakimi',
+  '/hizmetler/trafo-isletme-sorumlulugu',
+  '/hizmetler/proje-danismanlik',
+  '/hizmetler/enerji-danismanlik',
+  '/kurumsal',
+  '/projelerimiz',
+  '/referanslar',
+  '/blog',
+  '/sss',
+  '/tasarruf-hesaplayici',
+  '/iletisim',
+  '/kvkk',
+  '/neden-biz/muhendislik-altyapisi',
+  '/neden-biz/anahtar-teslim-hizmet',
+  '/neden-biz/surdurulebilir-enerji',
+  '/neden-biz/verimlilik-odakli',
+  '/neden-biz/yerel-ve-guvenilir',
+  '/neden-biz/onayli-ekipmanlar',
 ]
 
 function xmlEscape(s: string): string {
@@ -71,28 +72,16 @@ export class SitemapService {
       }),
     ])
 
-    const urlTag = (loc: string, opts: { lastmod?: Date; priority: string; changefreq: string }) => {
-      const lastmod = opts.lastmod ? `\n    <lastmod>${opts.lastmod.toISOString().split('T')[0]}</lastmod>` : ''
-      return `  <url>\n    <loc>${this.site}${xmlEscape(loc)}</loc>${lastmod}\n    <changefreq>${opts.changefreq}</changefreq>\n    <priority>${opts.priority}</priority>\n  </url>`
+    const urlTag = (loc: string, lastmod?: Date) => {
+      const lastmodTag = lastmod ? `\n    <lastmod>${lastmod.toISOString().split('T')[0]}</lastmod>` : ''
+      return `  <url>\n    <loc>${this.site}${xmlEscape(loc)}</loc>${lastmodTag}\n  </url>`
     }
 
-    const staticUrls = STATIC_URLS.map((u) => urlTag(u.loc, { priority: u.priority, changefreq: u.changefreq }))
+    const staticUrls = STATIC_URLS.map((loc) => urlTag(loc))
 
-    const blogUrls = posts.map((p) =>
-      urlTag(`/blog/${p.slug}`, {
-        lastmod: p.updatedAt || p.publishedAt,
-        priority: '0.7',
-        changefreq: 'monthly',
-      }),
-    )
+    const blogUrls = posts.map((p) => urlTag(`/blog/${p.slug}`, p.updatedAt || p.publishedAt))
 
-    const projectUrls = projects.map((p) =>
-      urlTag(`/projelerimiz/${p.slug}`, {
-        lastmod: p.updatedAt,
-        priority: '0.6',
-        changefreq: 'monthly',
-      }),
-    )
+    const projectUrls = projects.map((p) => urlTag(`/projelerimiz/${p.slug}`, p.updatedAt))
 
     return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
