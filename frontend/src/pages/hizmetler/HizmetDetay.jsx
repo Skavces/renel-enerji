@@ -13,12 +13,16 @@ const services = [
     slug: 'sulama',
     icon: Droplets,
     title: 'Akıllı Tarımsal Sulama GES',
+    seoTitle: 'Tarımsal Sulama GES | Soma Manisa',
+    seoDescription:
+      "Soma ve Manisa'da güneş enerjili tarımsal sulama sistemleri. Dalgıç ve yüzey pompa entegrasyonu, off-grid ve hibrit çözümler, ücretsiz keşif.",
     photo: '/tarimsal-sulama-sistemleri-gunes-enerjisi.webp',
-    subtitle: 'Tarım arazinizin sulama ihtiyacını güneş enerjisiyle karşılayın, elektrik faturanızı sıfırlayın.',
+    photoAlt: 'Tarımsal sulama GES - sebze tarlasında güneş paneli ve sulama pompasından akan su',
+    subtitle: 'Sulama pompanızı güneş enerjisiyle çalıştırın; sistem arazinizin su ve güç ihtiyacına göre tasarlanır.',
     description:
-      'Tarımsal sulamada en büyük gider kalemlerinden biri elektrik veya dizel pompa maliyetidir. RenEl olarak kurduğumuz güneş enerjili sulama sistemleri, dalgıç ve yüzey pompalarını doğrudan güneşten beslerken otomatik sulama kontrolü ile arazinizin verimini artırır. Özellikle Soma ve Manisa gibi tarımın yoğun olduğu bölgelerde bu sistemler kısa sürede kendini amorti eder.',
+      'Tarımsal sulamada en büyük işletme giderlerinden biri pompanın enerjisidir. RenEl olarak kurduğumuz güneş enerjili sulama sistemleri, dalgıç ve yüzey pompalarını güneş panellerinden beslerken otomatik sulama kontrolü ve uzaktan izleme sunar. Sistemin temelinde üç bileşen vardır: gün ışığını elektriğe çeviren güneş panelleri, pompanın ihtiyaç duyduğu akımı ayarlayan pompa sürücüsü (inverter veya VFD) ve suyu kaynaktan tarlaya ileten derin kuyu ya da yüzey pompası.',
     description2:
-      'Şebekenin olmadığı veya kesintili olduğu arazilerde tamamen off-grid çalışabilen sistemlerimiz, isteğe bağlı batarya desteğiyle gece sulamasına da imkân tanır. Tüm sistemler arazinizin büyüklüğüne ve su ihtiyacına göre özel olarak boyutlandırılır.',
+      'Yaz aylarında sulama talebi ve güneş üretimi birlikte artar; bu uyum, pompanın çoğu durumda bataryaya gerek kalmadan çalışmasını mümkün kılar. Şebekenin olmadığı veya kesintili olduğu arazilerde sistem tamamen off-grid kurulabilir; gece ya da bulutlu havada da sulama isteyenler için hibrit (şebekeli) veya bataryalı çözüm tasarlarız. Her sistem pompa gücüne, kuyu derinliğine, su debisine ve tarla büyüklüğüne göre ayrı hesaplanır; hazır bir paket yoktur.',
     features: [
       'Dalgıç ve yüzey pompa sistemleri entegrasyonu',
       'Otomatik sulama kontrolü ve zamanlayıcı',
@@ -28,46 +32,374 @@ const services = [
       'Arazi büyüklüğüne özel sistem tasarımı',
     ],
     waMessage: 'Merhaba, tarımsal sulama GES sistemi hakkında teklif almak istiyorum. Arazim için güneş enerjili sulama sistemi kurulumu hakkında bilgi verir misiniz?',
+    whoNeeds: [
+      'Şebeke bağlantısı olmayan ya da elektriği sık kesilen tarla ve bağ sahipleri',
+      'Derin kuyu veya yüzey pompasıyla sulama yapan çiftçiler',
+      'Bağ, zeytin, tahıl ve sebze üreticileri',
+      'Havuzdan damlama sulama yapan küçük ölçekli araziler',
+      'Mevcut GES\'i dalgıç pompayı verimli çalıştıramayan işletmeler',
+      'Sulama pompasını güneşle çalıştırmak isteyen çiftlik ve tarım işletmeleri',
+    ],
+    scope: [
+      {
+        title: 'Pompa ve sulama ihtiyacı analizi',
+        text: 'Mevcut pompanın gücü ve markası, kuyu derinliği ve su seviyesi, günlük sulama süresi ve tarla büyüklüğü birlikte değerlendirilir. Sistem bu verilere göre boyutlandırılır.',
+      },
+      {
+        title: 'Dalgıç ve yüzey pompa entegrasyonu',
+        text: 'Derin kuyu dalgıç pompaları ve yüzey pompaları için panel grubu ve pompa sürücüsü birlikte tasarlanır. DC pompa kullanılan küçük sistemlerde inverter bulunmadığı için DC-AC dönüşüm adımı da ortadan kalkar.',
+      },
+      {
+        title: 'Pompa sürücüsü (VFD) ve kalkış akımı',
+        text: "Mevcut bir GES dalgıç pompayı çalıştırmakta zorlanıyorsa sürücü (VFD) eklentisiyle kalkış akımı sorunu giderilebilir. 5 kW'lık bir çiftlik GES'inde bu çözümü uyguladık.",
+      },
+      {
+        title: 'Otomatik sulama kontrolü ve uzaktan izleme',
+        text: 'Zamanlayıcıyla otomatik sulama ve telefondan uzaktan kontrol sağlanır. Ahmetli\'deki bağ sulama sistemimizde çiftçi sulamayı telefonundan tek tıkla yönetiyor.',
+      },
+      {
+        title: 'Off-grid, hibrit ve bataryalı seçenekler',
+        text: 'Şebekesiz arazide tamamen bağımsız sistem kurulabilir. Gece ya da bulutlu günde de sulamak isteyenler için hibrit veya batarya destekli seçenekler vardır; farkları aşağıdaki soru-cevap bölümünde.',
+      },
+      {
+        title: 'Kurulum, devreye alma ve bakım',
+        text: 'Panel konstrüksiyonu, kablolama, sürücü ve pompa bağlantıları tarafımızca yapılır; sistem devreye alınır. Kurulum sonrası periyodik bakım için GES bakım ve onarım hizmetimizden yararlanabilirsiniz.',
+      },
+    ],
+    process: [
+      {
+        title: 'Pompa ve arazi bilgisi',
+        text: 'Sulama yeri (ilçe veya köy), pompa gücü (HP), kuyu derinliği, şebeke bağlantısı olup olmadığı ve sulama düzeniniz konuşulur. Pompa gücünü tam bilmiyorsanız yaklaşık bir değer yeterlidir.',
+      },
+      {
+        title: 'Sahada ölçü ve tasarım',
+        text: 'Ücretsiz keşifte sahada kuyu, pompa, panel yerleşim alanı ve varsa elektrik bağlantısı incelenir; sistem pompa ve arazi verilerine göre boyutlandırılır.',
+      },
+      {
+        title: 'Teklif ve destek programları',
+        text: 'Sistem tasarımı ve ekipman kapsamı teklifle netleştirilir. Destek programları için ekibimizle görüşebilirsiniz.',
+      },
+      {
+        title: 'Montaj ve devreye alma',
+        text: 'Panel, sürücü, pompa bağlantısı ve kablolama kurulur; sistem sahada devreye alınır. Süre, sistem büyüklüğüne ve şebekeli sistemlerde dağıtım şirketi onayına bağlıdır; keşifte netleşir.',
+      },
+      {
+        title: 'Uzaktan kontrol ve bakım',
+        text: 'Telefondan kontrol ve izleme ayarlanır. Sistemin yıllar içinde sorunsuz çalışması için periyodik bakım sözleşmesi yapılabilir.',
+      },
+    ],
+    faq: [
+      {
+        q: 'Güneş enerjili sulama sistemi nasıl çalışır?',
+        a: 'Güneş panelleri gün ışığını elektriğe dönüştürür. Pompa sürücüsü (inverter veya VFD) bu elektriği pompanın ihtiyaç duyduğu akıma çevirir; pompa da suyu kuyudan ya da havuzdan tarlaya iletir. Yaz aylarında sulama talebi arttığında güneş üretimi de arttığı için sistem çoğu durumda bataryaya gerek duymadan çalışabilir.',
+      },
+      {
+        q: 'Sistemin boyutunu ne belirler?',
+        a: 'Panel sayısı ve sistem tasarımı pompa gücüne, kuyunun derinliğine, su debisine, tarla büyüklüğüne ve sulama saatlerine göre mühendislik hesabıyla belirlenir. Standart bir çözüm yoktur; her arazi için ayrı analiz yapılır. Sulama pompası için kesin boyutlandırma keşifte yapılır.',
+      },
+      {
+        q: 'Şebekenin olmadığı tarlada sulama yapılabilir mi?',
+        a: "Evet. Şebekenin olmadığı arazilerde sistem tamamen şebekeden bağımsız (off-grid) kurulabilir. Soma'da 2 panel, DC dalgıç pompa ve DC yüzey pompasıyla kurduğumuz şebekesiz sulama sistemi ile Alaşehir'de kurduğumuz, şebekeden bağımsız çalışan iki sulama sistemi bu tür uygulamalara örnektir.",
+      },
+      {
+        q: 'Gece veya bulutlu havada sulama yapılabilir mi?',
+        a: 'Bulutlu havada sistem çalışmaya devam eder ancak üretim düşer; gece ise panel üretmez. Bu saatlerde de sulama isteyenler için iki seçenek vardır: güneşin öncelikli kullanıldığı, yetmediğinde şebekenin devreye girdiği hibrit sistem veya batarya destekli sistem. Hangisinin uygun olduğu arazinin şebeke durumuna ve sulama saatlerine bağlıdır.',
+      },
+      {
+        q: 'Mevcut GES\'im dalgıç pompayı çalıştırmıyor, ne yapılabilir?',
+        a: "Dalgıç pompa çalışmaya başlarken yüksek akım çekebilir ve mevcut sistem bunu karşılayamayabilir. 5 kWp'lik bir GES ile 1,5 HP dalgıç pompa kullanan bir çiftlikte bu sorunu sürücü (VFD) eklentisiyle giderdik. Sisteminizde ne yapılabileceğine keşifte bakılır.",
+      },
+      {
+        q: 'Hibe veya destek alabilir miyim?',
+        a: 'Tarımsal sulama yatırımları için hibe ve destek programları bulunabilir; uygunluk başvuru sahibine ve programın güncel şartlarına bağlıdır. Oran ve şartlar için ilgili programın güncel duyurusuna bakmanızı öneririz; destek programları için ekibimizle görüşebilirsiniz.',
+      },
+    ],
+    related: ['proje-danismanlik', 'ges-bakim-onarim'],
+    links: [
+      {
+        to: '/projelerimiz/34-adet-panel-alasehir-tarimsal-sulama-projesi',
+        label: 'Alaşehir tarımsal sulama projesi (34 panel)',
+        text: "Alaşehir'de 34 adet 600W panel ve 7,5 HP ile 10 HP solar sürücü altyapısıyla kurulan, şebekeden bağımsız iki sulama sistemi.",
+      },
+      {
+        to: '/projelerimiz/1-1-kwp-tarimsal-sulama-projesi',
+        label: 'Şebekesiz DC pompalı sulama örneği (Soma)',
+        text: "Soma'da 2 panel, 0,8 HP DC dalgıç pompa ve 1 HP DC yüzey pompasıyla kurulan şebekesiz sulama sistemi.",
+      },
+      {
+        to: '/projelerimiz/11-25-kwp-bag-evi-ges-sistemi',
+        label: 'Ahmetli bağ sulama sistemi (11,25 kWp)',
+        text: "Ahmetli'de bağ alanına 28 panel, 12,5 HP dalgıç pompa ve uzaktan kontrol sistemiyle kurulan sulama sistemi.",
+      },
+      {
+        to: '/projelerimiz/5-kw-ciftlik-ges-sistemi',
+        label: 'Sürücü eklentisiyle pompa sorununun çözüldüğü çiftlik projesi',
+        text: 'Mevcut GES\'in dalgıç pompayı çalıştırma sorununun sürücü (VFD) eklentisiyle giderildiği proje.',
+      },
+    ],
   },
   {
     slug: 'cati-arazi',
     icon: Home,
     title: 'Arazi & Çatı Tipi GES',
+    seoTitle: 'Çatı ve Arazi GES | Soma Manisa',
+    seoDescription:
+      "Soma ve Manisa'da çatı ve arazi tipi GES kurulumu. Ücretsiz keşif, verim simülasyonu, elektrik projesi ve şebeke bağlantı işlemleri tek elden.",
     photo: '/arazi-cati-tipi-ges.webp',
-    subtitle: 'Çatınıza veya arazinize kuracağımız sistemle kendi elektriğinizi üretin, fazlasını şebekeye satın.',
+    photoAlt: 'Arazi ve çatı tipi GES - geniş bir çatıya sıralanmış güneş panelleri',
+    subtitle: 'Çatınıza veya arazinize kuracağımız sistemle kendi elektriğinizi üretin; keşiften devreye almaya süreci tek elden yürütelim.',
     description:
-      'Konut çatılarından ticari işletmelere, küçük kurulumlardan büyük kapasiteli arazi tipi santrallere kadar her ölçekte güneş enerjisi sistemi kuruyoruz. Üretilen enerjiyi kendi tüketiminizde kullanabilir, ihtiyaç fazlasını şebekeye satarak yatırımınızı daha hızlı geri kazanabilirsiniz.',
+      'Konut çatılarından tarımsal yapılara ve ticari işletmelere, küçük kurulumlardan büyük kapasiteli arazi tipi santrallere kadar farklı ölçeklerde güneş enerjisi sistemi kuruyoruz. Ürettiğiniz enerjiyi kendi tüketiminizde kullanabilirsiniz. İhtiyaç fazlasının şebekeye verilmesi ise lisanssız üretim mevzuatına ve dağıtım şirketinin koşullarına bağlıdır; bu kurallar zaman içinde değişebildiği için güncel durumu fizibilite aşamasında birlikte netleştiriyoruz.',
     description2:
-      'Kurulum öncesinde yapılan yıllık verim simülasyonu ve fizibilite çalışmasıyla beklenen üretim ve geri dönüş süresi netleştirilir; TC lisanslı elektrik projesi ve şebeke bağlantı işlemleri tarafımızca yürütülür.',
+      'Kurulum öncesinde yıllık verim simülasyonu ve fizibilite çalışması yapılır; TC lisanslı elektrik projesi ve şebeke bağlantı işlemleri tarafımızca yürütülür. Çatı mı arazi mi sorusunun cevabı tüketimin yapıldığı yere, kullanılabilir alana ve şebeke bağlantı noktasına bağlıdır; bunu keşifte birlikte belirliyoruz.',
     features: [
       'Konut, tarımsal yapı ve ticari çatılar',
       'Büyük kapasiteli arazi tipi kurulumlar',
       'Şebeke entegrasyonu ve sayaç anlaşması',
       'Yıllık verim simülasyonu ve fizibilite raporu',
       'TC lisanslı elektrik mühendislik projesi',
-      'Montaj sonrası garanti ve bakım desteği',
+      'Montaj sonrası bakım ve izleme desteği',
     ],
     waMessage: 'Merhaba, arazi/çatı tipi GES kurulumu için teklif almak istiyorum. Kurulum yeri ve kapasite hakkında bilgi almak istiyorum.',
+    whoNeeds: [
+      'Elektrik faturası yüksek olan konut ve iş yeri sahipleri (çatı tipi)',
+      'Market gibi ticari işletmeler',
+      'Çatısı uygun çiftlik ve tarımsal yapı sahipleri',
+      'Büyük kapasiteli arazi tipi santral planlayan yatırımcılar',
+      'Elektrik kesintisinden etkilenmek istemeyen, bataryalı çözüm arayan tesisler',
+      'Şebeke bağlantısı ve sayaç süreçlerini tek elden yürütmek isteyen yatırımcılar',
+    ],
+    scope: [
+      {
+        title: 'Konut ve ticari çatı sistemleri',
+        text: 'Konut, tarımsal yapı ve ticari çatılara, çatı yapısına ve tüketim profiline uygun GES kurulur. Çatının yönü, eğimi ve gölgelenme durumu sonucu değiştirdiği için keşifte ayrıca değerlendirilir.',
+      },
+      {
+        title: 'Arazi tipi sistemler',
+        text: 'Büyük kapasiteli kurulumlar için arazi tipi santraller tasarlanır. Arazi koşulları, şebeke bağlantı noktası ve hedef kapasite birlikte ele alınır.',
+      },
+      {
+        title: 'Verim simülasyonu ve fizibilite',
+        text: 'Kurulum öncesinde yıllık verim simülasyonu ve fizibilite raporu hazırlanır. Beklenen üretim, sahanın ve tüketiminizin verilerine göre değerlendirilir; simülasyon ve yerinde analiz birlikte kullanılarak sistemin gücü ve yerleşimi belirlenir.',
+      },
+      {
+        title: 'Elektrik mühendislik projesi',
+        text: 'TC lisanslı elektrik mühendislik projesi hazırlanır; sistem bu proje çerçevesinde kurulur.',
+      },
+      {
+        title: 'Şebeke entegrasyonu ve sayaç anlaşması',
+        text: 'Şebeke bağlantı işlemleri ve sayaç anlaşması tarafımızca yürütülür. Bağlantı onayı dağıtım şirketinin sürecine tabidir ve toplam takvimi etkiler.',
+      },
+      {
+        title: 'Bataryalı (hibrit) seçenek',
+        text: "Kesintiden etkilenmek istemeyen tesislere batarya eklenebilir. Balıkesir'deki 11,25 kWp'lik bir market sistemini 15 kWh, bir hayvan çiftliği sistemini ise 5 kWh LiFePO4 bataryayla kurduk.",
+      },
+    ],
+    process: [
+      {
+        title: 'Tüketim ve yer bilgisi',
+        text: 'Kurulum yeri (konut çatısı, ticari çatı, tarla vb.), aylık elektrik faturanız ya da tahmini tüketiminiz ve şebeke bağlantı durumunuz konuşulur.',
+      },
+      {
+        title: 'Saha keşfi',
+        text: 'Keşif ücretsizdir. Sahada çatı veya arazi, gölgelenme durumu ve bağlantı noktası incelenir; kurulabilecek kapasite belirlenir. Elektrik kesintisinden etkileniyorsanız batarya ihtiyacı da bu aşamada değerlendirilir.',
+      },
+      {
+        title: 'Fizibilite ve proje',
+        text: 'Yıllık verim simülasyonu ve fizibilite raporu hazırlanır, ardından elektrik mühendislik projesi çizilir.',
+      },
+      {
+        title: 'Şebeke başvurusu ve kurulum',
+        text: 'Şebeke bağlantı ve sayaç anlaşması işlemleri yürütülür; panel, invertör ve kablolama montajı yapılır. Süre, sistem büyüklüğüne ve dağıtım şirketinin onayına bağlıdır; keşifte netleşir.',
+      },
+      {
+        title: 'Devreye alma ve takip',
+        text: 'Sistem devreye alınır. Sonrasında bakım, arıza ve izleme ihtiyaçları için GES bakım ve onarım hizmetimizden yararlanabilirsiniz.',
+      },
+    ],
+    faq: [
+      {
+        q: 'Çatı tipi mi arazi tipi mi tercih etmeliyim?',
+        a: 'Seçim; tüketimin yapıldığı yere, kullanılabilir çatı veya arazi alanına ve şebeke bağlantı noktasına bağlıdır. Çatı sistemleri konut, tarımsal yapı ve ticari binalar için; arazi tipi sistemler büyük kapasiteli kurulumlar için uygundur. Keşifte alanı ve tüketiminizi birlikte değerlendirip size uygun olanı öneririz. Kendi trafosu olan büyük santrallerde işletme sorumluluğu ayrıca gündeme gelir; bunun için Trafo İşletme Sorumluluğu hizmetimiz bulunur.',
+      },
+      {
+        q: 'Kurulacak sistemin gücünü ne belirler?',
+        a: 'Aylık elektrik tüketiminiz ve fatura tutarınız, kullanılabilir çatı ya da arazi alanı ve şebeke bağlantı durumunuz belirleyicidir. Faturanıza göre yaklaşık sistem gücü, panel sayısı ve gerekli çatı alanı için Tasarruf Hesaplayıcı\'dan ön fikir edinebilirsiniz; hesaplayıcı Ege bölgesi ortalama güneşlenme değerlerini ve güncel ortalama tarife fiyatlarını (mesken, ticarethane, sanayi) kullanır, yani tahmin üretir. Çatınızın yönü, eğimi, gölgelenme durumu ve gerçek tüketim profiliniz sonucu değiştirebilir; kesin sistem gücü keşifte belirlenir.',
+      },
+      {
+        q: 'Fazla üretilen elektrik şebekeye verilebilir mi?',
+        a: 'Şebekeye bağlı sistemlerde ihtiyaç fazlası enerjinin şebekeye verilmesi mümkündür; ancak lisanssız üretim mevzuatındaki mahsuplaşma ve satış kuralları değişebildiği için güncel kuralları ve sisteminize etkisini fizibilite aşamasında birlikte değerlendiriyoruz. Bu yüzden tüketiminizle uyumlu boyutlandırılmış bir sistem, fazla üretimin şebekeye verilmesine daha az bağımlı olur.',
+      },
+      {
+        q: 'Kurulum ve devreye alma ne kadar sürer?',
+        a: 'Süre; sistemin büyüklüğüne, çatı veya arazi koşullarına ve şebeke bağlantısı için dağıtım şirketinin onayına bağlıdır. Onay süreci kurulum takviminden ayrı ilerler; tahmini süreyi keşifte, sisteminiz netleştikten sonra paylaşırız.',
+      },
+      {
+        q: 'Elektrik kesintisinde sistem çalışmaya devam eder mi?',
+        a: 'Yalnızca şebekeye bağlı, bataryasız sistemler kesinti sırasında yedek enerji sağlamaz. Kesintiden etkilenmek istemeyen tesislerde batarya eklenir; kapasitesi, kesintide hangi yüklerin çalışmaya devam etmesini istediğinize göre keşifte belirlenir.',
+      },
+      {
+        q: 'Şebeke bağlantı işlemlerini siz mi yürütüyorsunuz?',
+        a: 'Evet. Elektrik mühendislik projesi, şebeke bağlantı işlemleri ve sayaç anlaşması tarafımızca yürütülür. Bağlantı onayı dağıtım şirketinin sürecine bağlı olduğu için takvimi kurulum süresinden ayrı planlamak gerekir.',
+      },
+    ],
+    related: ['isi-pompasi', 'ev-sarj'],
+    links: [
+      {
+        to: '/projelerimiz/4-6-kw-cati-tipi-ges-sistemi',
+        label: '4,6 kW Çatı Tipi GES Sistemi',
+        text: 'Hayvan çiftliği çatısına, 5 kWh LiFePO4 bataryayla süt sağım makineleri, havalandırma, aydınlatma ve su motorları için kurulan sistem.',
+      },
+      {
+        to: '/projelerimiz/11-25-kwp-market-ges-sistemi',
+        label: 'Balıkesir market GES projesi',
+        text: 'Marketin enerjisini kendi üreten 11,25 kWp sistem; 15 kWh LiFePO4 batarya ile kesintilerde de çalışmaya devam ediyor.',
+      },
+      {
+        to: '/tasarruf-hesaplayici',
+        label: 'Güneş enerjisi tasarruf hesaplayıcı',
+        text: 'Aylık fatura tutarınızdan yaklaşık sistem gücü, panel sayısı ve çatı alanı için ön hesap.',
+      },
+    ],
   },
   {
     slug: 'bag-evi',
     icon: Battery,
     title: 'Bağ Evi Depolamalı GES',
+    seoTitle: 'Bağ Evi Bataryalı GES | Soma Manisa',
+    seoDescription:
+      "Soma ve Manisa'da bağ evi ve tarla evleri için bataryalı GES. Off-grid ve hibrit sistemler, LiFePO4 batarya ve BMS ile kesintisiz enerji.",
     photo: '/bag-evi-ges.webp',
-    subtitle: 'Şebekenin olmadığı bağ evleri ve tarla evleri için batarya destekli, tamamen bağımsız enerji çözümü.',
+    photoAlt: 'Bağ evi GES - taş bir bağ evinin çatısında güneş panelleri',
+    subtitle: 'Şebekenin olmadığı ya da sık kesildiği bağ evleri ve tarla evleri için bataryalı, şebekeden bağımsız veya hibrit enerji çözümü.',
     description:
-      'Şebekenin ulaşmadığı ya da sık sık kesildiği bağ evleri, tarla evleri ve yazlık konutlar için lityum (LiFePO4) batarya destekli off-grid ve hibrit güneş enerjisi sistemleri kuruyoruz. Güneşin olmadığı saatlerde depolanan enerjiyle kesintisiz elektrik kullanmaya devam edersiniz.',
+      'Şebekenin ulaşmadığı ya da sık sık kesildiği bağ evleri, tarla evleri ve yazlık konutlar için lityum (LiFePO4) batarya destekli off-grid ve hibrit güneş enerjisi sistemleri kuruyoruz. Güneşin olmadığı saatlerde depolanan enerjiyle elektrik kullanmaya devam edersiniz.',
     description2:
-      'Akıllı batarya yönetim sistemi (BMS) ile sisteminiz sürekli izlenir, enerji kullanımı optimize edilir. Düşük bakım maliyeti ve uzun ömürlü bataryalarla yıllarca güvenle kullanabileceğiniz bir yatırım sunuyoruz.',
+      'Akıllı batarya yönetim sistemi (BMS) ile sisteminiz sürekli izlenir ve enerji kullanımı optimize edilir. Panel, invertör ve batarya kapasitesi, bağ evinde kullanacağınız cihazlara göre birlikte boyutlandırılır. Aşağıda off-grid, hibrit ve şebekeye bağlı sistemler arasındaki farkı ve hangi durumda hangisinin uygun olduğunu bulabilirsiniz.',
     features: [
       'Lityum (LiFePO4) batarya depolama',
       'Tam off-grid ve hibrit sistem seçenekleri',
-      '7/24 kesintisiz enerji güvencesi',
+      'Gece ve bulutlu havada enerji sürekliliği',
       'Akıllı BMS (batarya yönetim sistemi)',
       'Şebekesiz bölgelere özel sistem tasarımı',
       'Uzun ömürlü, düşük bakım maliyeti',
     ],
     waMessage: 'Merhaba, bağ evi / off-grid GES sistemi için teklif almak istiyorum. Bataryalı güneş enerjisi sistemi hakkında bilgi alabilir miyim?',
+    whoNeeds: [
+      'Şebeke elektriğinin ulaşmadığı bağ evi ve tarla evi sahipleri',
+      'Şebeke bağlantısı olup sık sık elektrik kesintisi yaşayan konutlar',
+      'Yazlık ve hafta sonu evi kullanıcıları',
+      'Küçük ölçekli sulama ve aydınlatma ihtiyacı olan bağ ve bahçe sahipleri',
+      'Süt sağımı, havalandırma ve su motorlarının kesintisiz çalışmasını isteyen çiftlikler',
+      'Jeneratör yakıtı veya şebeke bağlantı bedeli yerine güneşle çalışan çözüm arayanlar',
+    ],
+    scope: [
+      {
+        title: 'Off-grid (şebekeden bağımsız) sistem',
+        text: 'Şebeke bağlantısı olmayan evler için panel, invertör ve bataryadan oluşan tamamen bağımsız sistem. Enerji güneşten üretilir, bataryada depolanır. 4 kWp\'lik bir bağ evi sistemimiz 5 kWh LiFePO4 batarya ve 6 kW hibrit invertörle şebekeden tamamen bağımsız çalışıyor.',
+      },
+      {
+        title: 'Hibrit sistem (batarya + şebeke)',
+        text: "Güneş enerjisi öncelikli kullanılır; yetmediğinde şebeke devreye girer ve kaynaklar arasındaki geçişi sistem otomatik yönetir. Şebeke bağlantısı olan ama kesintiden etkilenmek istemeyen yapılara uygundur. 10,2 kW'lık hibrit sistemimizde 15,3 kWh LiFePO4 batarya kullanıldı.",
+      },
+      {
+        title: 'Şebekeye bağlı (on-grid) sistem',
+        text: 'Bataryasız on-grid sistemde panel üretimi doğrudan kullanılır ve şebekeyle birlikte çalışılır. Batarya maliyeti olmaz, ancak kesinti anında yedek enerji de sağlanmaz. Kesintiden etkilenmek istemiyorsanız off-grid ya da hibrit gerekir.',
+      },
+      {
+        title: 'LiFePO4 batarya ve BMS',
+        text: 'Depolamada ağırlıklı olarak lityum demir fosfat (LiFePO4) batarya kullanıyoruz; akıllı batarya yönetim sistemi (BMS) bataryayı sürekli izler.',
+      },
+      {
+        title: 'Güç ve depolama boyutlandırma',
+        text: 'Sistem gücü ve batarya kapasitesi, kullanacağınız cihazların listesine göre belirlenir: hangi cihazların aynı anda çalışacağı invertör gücünü, geceye kadar ne kadar enerji gerekeceği ise batarya kapasitesini etkiler. Örnek güç aralıkları aşağıdaki soru-cevap bölümünde.',
+      },
+      {
+        title: 'Pompa, aydınlatma ve çiftlik yükleri',
+        text: "2,3 kWp'lik bir bağ evi sistemimiz tarımsal sulama ve aydınlatmada kesintisiz enerji sağlıyor. Çiftlik uygulamamızda ise süt sağım makineleri, havalandırma, aydınlatma ve su motorları besleniyor. Pompa gibi motorlu yükler başlangıçta yüksek akım çekebildiği için boyutlandırmada ayrıca değerlendirilir.",
+      },
+    ],
+    process: [
+      {
+        title: 'Cihaz listesi ve ihtiyaç',
+        text: 'Kurulum yeri (bağ evi, tarla evi vb.), kullanılacak cihazlar, tahmini güç ihtiyacı ve şebeke bağlantısı olup olmadığı konuşulur.',
+      },
+      {
+        title: 'Sistem tipinin seçimi',
+        text: 'Ücretsiz keşifte panel yerleşim alanı ve enerji ihtiyacı değerlendirilir; off-grid, hibrit veya şebekeli seçeneklerden uygun olanı belirlenir.',
+      },
+      {
+        title: 'Boyutlandırma ve teklif',
+        text: 'Panel, invertör ve batarya kapasitesi cihaz listenize göre belirlenir ve teklifle sunulur.',
+      },
+      {
+        title: 'Montaj',
+        text: 'Panel konstrüksiyonu, invertör, batarya ve kablolama kurulur; sistem devreye alınır.',
+      },
+      {
+        title: 'Kullanım ve takip',
+        text: 'BMS ile batarya ve enerji kullanımı izlenir. Periyodik bakım ve arıza durumunda GES bakım ve onarım hizmetimizden yararlanabilirsiniz.',
+      },
+    ],
+    faq: [
+      {
+        q: 'Şebekesiz bağ evine güneş enerjisi sistemi kurulabilir mi?',
+        a: "Evet. Şebeke bağlantısı olmayan yapılar için off-grid sistemler tam olarak bu amaçla tasarlanır: batarya depolama sayesinde gece ve bulutlu havalarda da enerji sağlanır. Gerekli olan, kullanacağınız cihazlara göre doğru boyutlandırılmış bir panel, invertör ve batarya grubudur.",
+      },
+      {
+        q: 'Off-grid, hibrit ve on-grid sistem arasındaki fark nedir?',
+        a: 'Off-grid sistem şebekeden tamamen bağımsızdır; enerji panellerden gelir ve bataryada depolanır. Hibrit sistem batarya ile şebekeyi birlikte kullanır, on-grid sistem bataryasızdır ve kesintide yedek vermez. Ayrıntıları yukarıdaki kapsam kartlarında bulabilirsiniz. Seçim kısaca şöyledir: şebeke yoksa off-grid, şebeke var ama kesintiden etkilenmek istemiyorsanız hibrit, kesinti sizin için sorun değilse on-grid.',
+      },
+      {
+        q: 'Bağ evim için kaç kW\'lık sistem gerekir?',
+        a: 'Güç ihtiyacı kullanacağınız cihazlara bağlıdır. Ön fikir için: yalnızca aydınlatma ve buzdolabı için yaklaşık 1-2 kW, televizyon ve su pompası eklenince 2-4 kW, klima gibi cihazlarla 4-7 kW düzeyi yeterli olabilir. Kesin değeri cihaz listenize göre keşifte belirleriz.',
+      },
+      {
+        q: 'Bulutlu havada ve geceleri elektrik kesilir mi?',
+        a: 'Bulutlu havada paneller üretmeye devam eder ancak üretim düşer. Gece ve üretimin yetersiz kaldığı saatlerde bataryada depolanan enerji kullanılır. Bataryanın yetmeyebileceği durumlar için şebeke bağlantınız varsa hibrit sistem, yoksa daha büyük depolama seçenekleri değerlendirilir.',
+      },
+      {
+        q: 'Jel akü de kullanıyor musunuz?',
+        a: 'Evet. 2,3 kWp\'lik bir bağ evi sistemimizde 12V 200Ah jel akü kullandık; diğer projelerimizde ağırlıklı olarak LiFePO4 batarya var. Hangisinin uygun olduğu güç ihtiyacınıza ve kullanım şeklinize göre keşifte belirlenir.',
+      },
+      {
+        q: 'Keşif ücretli mi, kurulum ne kadar sürer?',
+        a: 'Keşif ücretsizdir. Kurulum süresi sistemin büyüklüğüne bağlıdır; şebeke bağlantılı hibrit sistemlerde ayrıca dağıtım şirketinin onayı gerekebilir. Süreyi keşifte, sistem netleştikten sonra paylaşırız.',
+      },
+    ],
+    related: ['sulama', 'cati-arazi'],
+    links: [
+      {
+        to: '/projelerimiz/4-kwp-bag-evi-ges-sistemi',
+        label: 'Şebekeden bağımsız 4 kWp bağ evi',
+        text: '5 kWh LiFePO4 batarya ve 6 kW hibrit invertörle tüm enerji ihtiyacını güneşten karşılayan bağ evi.',
+      },
+      {
+        to: '/projelerimiz/6-kwp-off-grid-ges-sistemi',
+        label: '6 kWp Off-Grid GES Sistemi',
+        text: '6 kW invertör ve 5 kWh lityum bataryayla şebeke bağlantısına ihtiyaç duymayan off-grid sistem.',
+      },
+      {
+        to: '/projelerimiz/4-kw-off-grid-ges-sistemi',
+        label: '4 kW off-grid sistem örneği',
+        text: '6 adet 625W TOPCon panel, 4 kW invertör ve 2 adet 12V 100Ah LiFePO4 batarya ile kurulan sistem.',
+      },
+      {
+        to: '/projelerimiz/2-3-kwp-bag-evi-ges-sistemi',
+        label: 'Jel akülü 2,3 kWp bağ evi',
+        text: '3,5 kW hibrit invertör ve 2 adet 12V 200Ah jel akü ile sulama ve aydınlatmada kesintisiz enerji sağlayan kompakt sistem.',
+      },
+      {
+        to: '/projelerimiz/10-2-kw-hibrit-ges-sistemi',
+        label: '10,2 kW hibrit GES örneği',
+        text: '16 panel, 10,2 kW hibrit invertör ve 15,3 kWh LiFePO4 batarya ile kurulan depolamalı sistem.',
+      },
+      {
+        to: '/projelerimiz/4-6-kw-cati-tipi-ges-sistemi',
+        label: 'Bataryalı çiftlik çatı sistemi',
+        text: 'Süt sağım makineleri, havalandırma, aydınlatma ve su motorları için 5 kWh LiFePO4 batarya destekli çatı sistemi.',
+      },
+    ],
   },
   {
     slug: 'ev-sarj',
@@ -117,13 +449,16 @@ const services = [
     slug: 'ges-bakim-onarim',
     icon: Wrench,
     title: 'GES Bakım & Onarım',
+    seoTitle: 'GES Bakım ve Onarım | Soma Manisa',
+    seoDescription:
+      "Soma ve Manisa'da GES bakım ve onarım: saha takibi, performans analizi, arıza tespiti, panel ve saha temizliği, periyodik bakım sözleşmesi.",
     photoAlt: 'Güneş paneli bakım onarım - teknisyen panel temizliği ve saha takibi yapıyor',
     photo: '/ges-bakim-onarim.webp',
     subtitle: 'GES sisteminizin maksimum verimde çalışması için periyodik bakım, arıza tespiti ve temizlik hizmetleri.',
     description:
-      'Güneş enerji santrallerinizin yıllar içinde verim kaybı yaşamadan çalışmaya devam etmesi için düzenli bakım ve takip şarttır. RenEl olarak kurulu sistemlerin saha takibini yapıyor, arıza tespiti ve onarımını üstleniyor, panel ve saha temizliğini gerçekleştiriyoruz.',
+      'Güneş enerji sistemi kurulduktan sonra da düzenli takip ve bakım gerektirir: kirlenme, gölgelenme, gevşeyen bağlantılar ya da invertör ve sürücü arızaları üretimi sessizce düşürebilir. RenEl olarak kurulu sistemlerin saha takibini yapıyor, arıza tespiti ve onarımını üstleniyor, panel ve saha temizliğini gerçekleştiriyoruz.',
     description2:
-      'Periyodik bakım sözleşmelerimiz kapsamında sisteminiz düzenli aralıklarla kontrol edilir, verim düşüklükleri tespit edilip giderilir. Erken müdahale ile büyük arızaların önüne geçilir, yatırımınızın ömrü uzatılır.',
+      'Periyodik bakım sözleşmemiz kapsamında sisteminiz düzenli aralıklarla kontrol edilir, üretim verisi izlenir, verim düşüklükleri tespit edilip giderilir. Erken müdahale ile küçük sorunların büyük arızaya dönüşmesi önlenir. Ekibimizde GES projeleri ve fotovoltaik modül üretim denetimi alanında saha kontrol mühendisliği tecrübesi bulunuyor. Halen toplam 10 MW gücündeki üç GES\'in izleme, arıza tespiti ve onarım hizmetlerini yürütüyoruz. Soma/Manisa merkezli ekibimizle kurulum sonrası bakım, arıza ve izleme desteğini yakından veriyoruz.',
     features: [
       'Saha takibi ve performans analizi',
       'Arıza tespiti ve onarımı',
@@ -133,6 +468,96 @@ const services = [
       'Uzaktan izleme desteği',
     ],
     waMessage: 'Merhaba, GES bakım ve onarım hizmeti hakkında bilgi almak istiyorum. Sistemim için periyodik bakım teklifi alabilir miyim?',
+    whoNeeds: [
+      'Çatı tipi veya arazi tipi GES işletmecileri',
+      'Üretim verisi beklentinin altında kalan sistem sahipleri',
+      'Sulama sezonunda pompa ve sürücünün sorunsuz çalışmasını isteyen tarımsal GES sahipleri',
+      'Bataryalı (off-grid veya hibrit) sistem kullanıcıları',
+      'Birden fazla santrali olan yatırımcı ve işletmeler',
+      'Sahaya sürekli gitmeden üretimi uzaktan izlemek isteyen sistem sahipleri',
+    ],
+    scope: [
+      {
+        title: 'Saha takibi ve performans analizi',
+        text: 'Sistemin üretimi izlenir, beklenen ve gerçekleşen üretim karşılaştırılır; performansı düşen bölümler belirlenir ve sorunun panelde, bağlantıda ya da invertörde olup olmadığı ayrıştırılır.',
+      },
+      {
+        title: 'Arıza tespiti ve onarım',
+        text: 'Panel, kablolama, bağlantı, invertör ve pompa sürücüsü gibi bileşenlerdeki arızalar tespit edilir ve giderilir.',
+      },
+      {
+        title: 'Panel temizliği',
+        text: 'Panel yüzeyindeki toz ve kir temizlenir. Kirlenme, panellerin üretimini düşüren etkenlerden biridir.',
+      },
+      {
+        title: 'Saha temizliği',
+        text: 'Panellerin çevresindeki bitki örtüsü ve atıklar temizlenir; gölgelenmenin ve bakım erişimini zorlaştıran engellerin önüne geçilir.',
+      },
+      {
+        title: 'Periyodik bakım sözleşmesi',
+        text: 'Sisteminiz düzenli aralıklarla kontrol edilir. Bakım aralığı ve kapsamı, sistemin büyüklüğüne ve konumuna göre ön görüşmede belirlenir.',
+      },
+      {
+        title: 'Uzaktan izleme desteği',
+        text: 'Üretim verisi uzaktan takip edilir; bir sorun, sahaya gitmeden önce veriden fark edilebilir.',
+      },
+    ],
+    process: [
+      {
+        title: 'Talep ve sistem bilgisi',
+        text: 'Panel sayısı ya da tahmini kapasite (kW), konum (ilçe veya köy) ile karşılaştığınız sorun ya da talebiniz konuşulur.',
+      },
+      {
+        title: 'Saha incelemesi ve durum tespiti',
+        text: 'Sistem sahada ve izleme verisi üzerinden incelenir; arıza, kirlenme ve performans düşüklükleri belirlenir.',
+      },
+      {
+        title: 'Kapsam ve bakım planı',
+        text: 'Tek seferlik onarım veya temizlik ile periyodik bakım sözleşmesi arasından ihtiyacınıza uygun olan belirlenir.',
+      },
+      {
+        title: 'Temizlik, bakım ve onarım',
+        text: 'Panel ve saha temizliği, bağlantı kontrolleri ve arıza giderme işlemleri yapılır.',
+      },
+      {
+        title: 'Takip',
+        text: 'Bakım sonrasında üretim izlenmeye devam eder; yapılan işler ve bulgular size bildirilir.',
+      },
+    ],
+    faq: [
+      {
+        q: 'GES bakımı neden gerekli?',
+        a: "Güneş enerji sistemleri kurulduktan sonra da izlenmesi gereken sistemlerdir. Toz ve kirlenme, gölgelenme, gevşeyen bağlantılar ya da invertör ve sürücü arızaları üretimi düşürebilir. Düzenli takip ve bakımla küçük sorunlar büyük arızaya dönüşmeden yakalanır. Sulama amaçlı GES'lerde panel ve invertörün yanı sıra pompa ve pompa sürücüsü de kontrol kapsamındadır.",
+      },
+      {
+        q: 'Sistemimin veriminin düştüğünü nasıl anlarım?',
+        a: 'Şu belirtilere dikkat edin: üretimin benzer koşullardaki önceki dönemlere göre belirgin biçimde azalması, izleme sisteminde ya da invertör ekranında uyarı veya hata göstergesi, sistemin bir bölümünün hiç üretmemesi, panel yüzeyinde kir, toz veya yeni oluşmuş bir gölge ve sulama sistemlerinde pompanın beklenenden zayıf çalışması. Böyle bir belirti görürseniz üretim verinizle birlikte bize ulaşın; saha ve veri üzerinden inceleriz. İzleme sisteminiz yoksa ya da çalışmıyorsa durum sahada incelenir.',
+      },
+      {
+        q: 'Periyodik bakım sözleşmesi neleri kapsar?',
+        a: 'Saha takibi ve performans analizi, panel ve saha temizliği, arıza tespiti ve onarım ile uzaktan izleme desteğini kapsar. Bakım aralığı ve kapsam, sistemin büyüklüğüne ve konumuna göre ön görüşmede belirlenir. Sözleşmesiz, tek seferlik arıza onarımı ya da temizlik talep etmek de mümkündür; kapsam ihtiyacınıza göre belirlenir.',
+      },
+      {
+        q: 'Panel temizliği ne sıklıkla gerekir?',
+        a: 'Herkes için geçerli tek bir aralık veremiyoruz. Gereken sıklık sistemin konumuna, çevredeki toz ve kirlenme durumuna ve üretim verisindeki değişime bağlıdır; temizlik takvimi bakım planında buna göre belirlenir. Panel temizliği ile saha temizliği ayrı iş kalemleridir: ilki panel yüzeyini, ikincisi panellerin çevresini kapsar.',
+      },
+      {
+        q: 'GES bakımı ile trafo işletme sorumluluğu aynı şey mi?',
+        a: 'Hayır. GES bakımı panel, invertör, kablolama ve saha tarafını kapsar. Kendi trafosu veya OG hücresi olan santrallerde işletme güvenliği, manevra düzeni ve kayıtlar EMO belgeli bir elektrik mühendisinin yürüttüğü trafo işletme sorumluluğu kapsamındadır. Trafo ve AG/OG pano bakımı ise elektrik altyapı bakımı hizmetimizin konusudur.',
+      },
+      {
+        q: 'Bakım talebi için hangi bilgileri paylaşmalıyım?',
+        a: 'Panel sayısı ya da tahmini kapasite (kW), sistemin konumu (ilçe veya köy) ve yaşadığınız sorun yeterlidir: düşen üretim, hata uyarısı, kirlenme gibi. Varsa izleme sistemi bilgisini de paylaşın. Eksik kalan bilgiyi ön görüşmede birlikte tamamlarız.',
+      },
+    ],
+    related: ['trafo-isletme-sorumlulugu', 'elektrik-altyapi-bakimi'],
+    links: [
+      {
+        to: '/projelerimiz/5-kw-ciftlik-ges-sistemi',
+        label: "Mevcut GES'te arıza giderme örneği: 5 kW çiftlik sistemi",
+        text: "Dalgıç pompayı çalıştıramayan bir GES'in sürücü (VFD) eklentisiyle sorununun giderildiği proje.",
+      },
+    ],
   },
   {
     slug: 'elektrik-altyapi-bakimi',
@@ -468,7 +893,7 @@ export default function HizmetDetay() {
 
               {/* Features */}
               <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-8 mb-4 sm:mb-6">
-                <h3 className="font-bold text-gray-900 text-base mb-4 sm:mb-5">Öne Çıkan Özellikler</h3>
+                <h2 className="font-bold text-gray-900 text-base mb-4 sm:mb-5">Öne Çıkan Özellikler</h2>
                 <div className="grid sm:grid-cols-2 gap-3">
                   {service.features.map((f) => (
                     <div key={f} className="flex items-start gap-3">
@@ -482,7 +907,7 @@ export default function HizmetDetay() {
               {/* Kimler yükümlü */}
               {service.whoNeeds && (
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-8 mb-4 sm:mb-6">
-                  <h3 className="font-bold text-gray-900 text-base mb-4 sm:mb-5">Kimler İçin Uygun?</h3>
+                  <h2 className="font-bold text-gray-900 text-base mb-4 sm:mb-5">Kimler İçin Uygun?</h2>
                   <ul className="grid sm:grid-cols-2 gap-3">
                     {service.whoNeeds.map((item) => (
                       <li key={item} className="flex items-start gap-3">
@@ -497,11 +922,11 @@ export default function HizmetDetay() {
               {/* Hizmet kapsamı */}
               {service.scope && (
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-8 mb-4 sm:mb-6">
-                  <h3 className="font-bold text-gray-900 text-base mb-4 sm:mb-5">Hizmet Kapsamı</h3>
+                  <h2 className="font-bold text-gray-900 text-base mb-4 sm:mb-5">Hizmet Kapsamı</h2>
                   <ul className="grid sm:grid-cols-2 gap-3 sm:gap-4">
                     {service.scope.map((item) => (
                       <li key={item.title} className="rounded-xl border border-gray-100 bg-gray-50/60 p-4">
-                        <h4 className="font-semibold text-gray-900 text-sm mb-1.5">{item.title}</h4>
+                        <h3 className="font-semibold text-gray-900 text-sm mb-1.5">{item.title}</h3>
                         <p className="text-gray-600 text-sm leading-relaxed">{item.text}</p>
                       </li>
                     ))}
@@ -512,7 +937,7 @@ export default function HizmetDetay() {
               {/* Süreç */}
               {service.process && (
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-8 mb-4 sm:mb-6">
-                  <h3 className="font-bold text-gray-900 text-base mb-4 sm:mb-5">Nasıl Çalışırız?</h3>
+                  <h2 className="font-bold text-gray-900 text-base mb-4 sm:mb-5">Nasıl Çalışırız?</h2>
                   <ol className="space-y-4">
                     {service.process.map((step, i) => (
                       <li key={step.title} className="flex items-start gap-4">
@@ -523,7 +948,7 @@ export default function HizmetDetay() {
                           {i + 1}
                         </span>
                         <div>
-                          <h4 className="font-semibold text-gray-900 text-sm mb-1">{step.title}</h4>
+                          <h3 className="font-semibold text-gray-900 text-sm mb-1">{step.title}</h3>
                           <p className="text-gray-600 text-sm leading-relaxed">{step.text}</p>
                         </div>
                       </li>
@@ -535,7 +960,7 @@ export default function HizmetDetay() {
               {/* SSS */}
               {service.faq && (
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-8 mb-4 sm:mb-6">
-                  <h3 className="font-bold text-gray-900 text-base mb-4 sm:mb-5">Sıkça Sorulan Sorular</h3>
+                  <h2 className="font-bold text-gray-900 text-base mb-4 sm:mb-5">Sıkça Sorulan Sorular</h2>
                   <div className="divide-y divide-gray-100">
                     {service.faq.map((item) => (
                       <details key={item.q} className="group py-3 first:pt-0 last:pb-0">
@@ -553,7 +978,7 @@ export default function HizmetDetay() {
               {/* İlgili hizmetler */}
               {service.related && (
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-8 mb-4 sm:mb-6">
-                  <h3 className="font-bold text-gray-900 text-base mb-4 sm:mb-5">İlgili Hizmetler</h3>
+                  <h2 className="font-bold text-gray-900 text-base mb-4 sm:mb-5">İlgili Hizmetler</h2>
                   <ul className="grid sm:grid-cols-2 gap-3 sm:gap-4">
                     {service.related
                       .map((relatedSlug) => services.find((s) => s.slug === relatedSlug))
@@ -576,6 +1001,29 @@ export default function HizmetDetay() {
                           </li>
                         )
                       })}
+                  </ul>
+                </div>
+              )}
+
+              {/* İlgili projeler ve yazılar */}
+              {service.links && (
+                <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-8 mb-4 sm:mb-6">
+                  <h2 className="font-bold text-gray-900 text-base mb-4 sm:mb-5">İlgili Projeler ve Yazılar</h2>
+                  <ul className="grid sm:grid-cols-2 gap-3 sm:gap-4">
+                    {service.links.map((item) => (
+                      <li key={item.to}>
+                        <Link
+                          to={item.to}
+                          className="group flex items-start gap-3 h-full rounded-xl border border-gray-100 p-4 transition-colors hover:border-[#448834]/40 hover:bg-gray-50"
+                        >
+                          <span className="flex-1">
+                            <span className="block font-semibold text-gray-900 text-sm group-hover:text-[#448834]">{item.label}</span>
+                            <span className="block text-gray-600 text-sm leading-relaxed mt-1">{item.text}</span>
+                          </span>
+                          <ArrowRight size={16} aria-hidden="true" className="text-gray-400 shrink-0 mt-0.5 group-hover:text-[#448834]" />
+                        </Link>
+                      </li>
+                    ))}
                   </ul>
                 </div>
               )}
