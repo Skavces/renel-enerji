@@ -405,12 +405,16 @@ const services = [
     slug: 'ev-sarj',
     icon: Car,
     title: 'Elektrikli Araç Şarj İstasyonu',
+    seoTitle: 'EV Şarj İstasyonu | Soma Manisa',
+    seoDescription:
+      "Soma ve Manisa'da elektrikli araç şarj istasyonu kurulumu. Ev tipi AC, ticari ve DC hızlı şarj, OCPP destekli yük yönetimi, GES entegrasyonu.",
     photo: '/elektrikli-arac-sarj-istasyonu.webp',
-    subtitle: 'Güneş enerjisi destekli EV şarj istasyonuyla aracınızı temiz enerjiyle, akıllıca şarj edin.',
+    photoAlt: 'Elektrikli araç şarj istasyonu - otoparkta sıralanmış şarj üniteleri',
+    subtitle: 'Konutunuza ya da işletmenize uygun şarj istasyonunu kuruyoruz; çatıda GES varsa şarj elektriğini güneşle desteklemek de mümkün.',
     description:
       'Elektrikli araç sahiplerinin artan ihtiyacına yönelik olarak, güneş paneli ve şebeke entegrasyonu ile çalışan akıllı şarj istasyonları kuruyoruz. Konut garajından ticari otoparka kadar her ölçekte, AC ve DC hızlı şarj seçenekleriyle ihtiyacınıza uygun çözümü tasarlıyoruz.',
     description2:
-      'OCPP protokolü destekli akıllı yük yönetimi sayesinde şarj süreleri ve maliyetleri optimize edilir; tek istasyondan çok noktalı kurulumlara kadar ölçeklenebilir sistemler sunuyoruz.',
+      'Şarj istasyonu yalnızca bir cihaz değil, binanın elektrik altyapısıyla birlikte çalışan bir devredir. Bu yüzden önce mevcut pano, hat ve bağlantı gücünü inceliyor; ardından OCPP protokolü destekli yük yönetimiyle tek istasyondan çok noktalı kurulumlara kadar ölçeklenebilen bir çözüm kuruyoruz.',
     features: [
       'AC (7-22 kW) ve DC hızlı şarj seçenekleri',
       'Güneş paneli + şebeke hibrit entegrasyonu',
@@ -420,6 +424,89 @@ const services = [
       'Kurulum, sertifikasyon ve devreye alma',
     ],
     waMessage: 'Merhaba, elektrikli araç şarj istasyonu kurulumu için teklif almak istiyorum. Güneş enerjili EV şarj sistemi hakkında bilgi alabilir miyim?',
+    whoNeeds: [
+      'Müstakil evinin garajına ya da bahçesine şarj noktası kurmak isteyen elektrikli araç sahipleri',
+      'Çatısında GES bulunan ve aracını gündüz kendi ürettiği elektrikle şarj etmek isteyen konutlar',
+      'Müşterisine ya da personeline şarj imkânı sunmak isteyen işletme, otel ve mağaza sahipleri',
+      'Filo araçlarını kendi otoparkında şarj etmek isteyen şirketler',
+      'Apartman ve sitelerde ortak otoparka şarj noktası planlayan yönetimler',
+      'Çok noktalı kurulum için yük yönetimine ihtiyaç duyan tesisler',
+    ],
+    scope: [
+      {
+        title: 'Ev tipi AC şarj (monofaze ve trifaze)',
+        text: 'Ev tipi AC şarj noktaları monofaze 7,4 kW ya da trifaze 11-22 kW olarak kurulabilir. Aracın AC şarjda çekebileceği güç aracın kendi şarj cihazıyla sınırlıdır; bu yüzden istasyon gücü, aracınızın kapasitesi ve binanın bağlantı gücü birlikte değerlendirilir.',
+      },
+      {
+        title: 'Ticari AC şarj noktaları',
+        text: 'İşletme otoparklarında 22 kW AC şarj noktaları kurulabilir. Şarj hizmetini üçüncü kişilere ücretle sunmayı düşünüyorsanız bunun mevzuat açısından ayrıca değerlendirilmesi gerekir.',
+      },
+      {
+        title: 'DC hızlı şarj',
+        text: 'DC hızlı şarj yüksek güçle çalıştığı için bağlantı gücü ve trafo kapasitesi ayrıca incelenir. Kendi trafosu olan tesislerde trafo tarafı için Elektrik Altyapı Bakımı ve Trafo İşletme Sorumluluğu hizmetlerimiz de gündeme gelebilir.',
+      },
+      {
+        title: 'Elektrik altyapısı incelemesi',
+        text: 'Mevcut pano, kablo kesiti, şarj noktasına olan mesafe, topraklama ve koruma elemanları şarj yükünü taşıyacak durumda mı diye kontrol edilir. Şarj noktası için ayrı hat ve uygun koruma gerekebilir; eksikler kurulumdan önce raporlanır.',
+      },
+      {
+        title: 'Akıllı yük yönetimi ve OCPP',
+        text: 'Yük yönetimi, şarj gücünü binanın diğer tüketimlerine göre sınırlayarak bağlantı gücünün aşılmasını önler; çok noktalı kurulumlarda şarj gücü araçlar arasında paylaştırılır. OCPP, şarj noktalarının merkezi bir yönetim yazılımıyla haberleşmesini sağlayan açık protokoldür.',
+      },
+      {
+        title: 'GES ile birlikte şarj',
+        text: 'Şarj istasyonu çatıdaki GES ile birlikte planlanabilir. Araç gündüz park halindeyse üretim doğrudan şarja gider; gece şarj ediliyorsa elektrik şebekeden ya da bataryalı bir sistemden gelir. Kurulum, kullanım saatlerinize göre kurgulanır.',
+      },
+    ],
+    process: [
+      {
+        title: 'Araç ve kullanım bilgisi',
+        text: 'Şarj noktasının ev tipi (monofaze veya trifaze) mi yoksa ticari tip mi olacağı, aracınızın modeli ve günlük kullanım düzeniniz konuşulur. Sahada GES olup olmadığı da bu aşamada sorulur.',
+      },
+      {
+        title: 'Altyapı keşfi',
+        text: 'Sahada elektrik panosu, bağlantı gücü, şarj noktasının konumu ve kablo güzergâhı incelenir. Gerekli altyapı iyileştirmeleri belirlenir.',
+      },
+      {
+        title: 'Sistem tasarımı',
+        text: 'Şarj gücü, nokta sayısı, yük yönetimi ve varsa GES entegrasyonu netleştirilir. Çok noktalı kurulumlarda OCPP uyumlu çözüm planlanır.',
+      },
+      {
+        title: 'Teklif',
+        text: 'İşin kapsamı teklifle netleştirilir. Fiyat; şarj tipine, kablo mesafesine ve mevcut altyapıya göre belirlendiği için keşifte netleşir.',
+      },
+      {
+        title: 'Kurulum ve devreye alma',
+        text: 'Hat, koruma elemanları ve şarj ünitesi kurulur; sistem devreye alınır. Takvim, işin kapsamı belli olduktan sonra keşifte paylaşılır.',
+      },
+    ],
+    faq: [
+      {
+        q: 'Evime şarj istasyonu kurmak için ne gerekir?',
+        a: 'Önce binanın bağlantısının monofaze mi trifaze mi olduğuna ve mevcut gücün şarj yükünü taşıyıp taşımadığına bakılır. Pano ile şarj noktası arasında ayrı bir hat çekilmesi ve uygun koruma elemanları gerekebilir. Bunların hepsi keşifte kontrol edilir; yalnızca şarj ünitesini takmakla yetinilmez.',
+      },
+      {
+        q: 'Monofaze mi trifaze mi tercih etmeliyim?',
+        a: 'Monofaze ev tipi şarj noktası 7,4 kW, trifaze ev tipi 11-22 kW aralığındadır. Trifaze bağlantınız yoksa ya da aracınızın AC şarj kapasitesi düşükse trifaze bir istasyonun avantajı sınırlı kalır. Aracınızın kapasitesini ve bina bağlantınızı birlikte değerlendirip size uygun olanı öneririz.',
+      },
+      {
+        q: 'AC ve DC hızlı şarj arasındaki fark nedir?',
+        a: 'AC şarjda araç, kendi dahili şarj cihazı üzerinden dolar; ev ve işletme otoparkları için yaygın çözümdür. DC hızlı şarjda dönüşüm istasyonda yapılır ve çok daha yüksek güç gerekir, bu da bağlantı gücü ve trafo tarafının ayrıca incelenmesi demektir. Çoğu konut ve küçük işletme için AC şarj yeterlidir; DC ihtiyacı varsa keşifte konuşulur.',
+      },
+      {
+        q: 'Güneş enerjisiyle araç şarj edilebilir mi?',
+        a: 'Evet, çatıdaki GES üretimi şarj için kullanılabilir. Üretim gündüz olduğu için aracın gündüz park halinde olması durumunda güneş elektriği doğrudan şarja gider. Aracınızı geceleri şarj ediyorsanız gereken elektrik şebekeden ya da bataryadan gelir. Şarjın ne kadarının güneşten karşılanacağı kullanım saatlerinize ve sistem büyüklüğüne bağlıdır.',
+      },
+      {
+        q: 'Akıllı yük yönetimi ve OCPP ne işe yarar?',
+        a: 'Yük yönetimi, binanın diğer cihazları çalışırken şarj gücünü bağlantı gücünün aşılmayacağı şekilde ayarlar ve birden fazla nokta olduğunda gücü araçlar arasında paylaştırır. OCPP ise şarj noktalarının merkezi bir yazılımla izlenmesine ve yönetilmesine imkân veren protokoldür. İkisi de özellikle işletme ve çok noktalı kurulumlarda anlamlıdır.',
+      },
+      {
+        q: 'Kurulum ne kadar sürer, kaça mal olur?',
+        a: 'Süre ve fiyat; şarj tipine, pano ile şarj noktası arasındaki mesafeye ve mevcut altyapının durumuna bağlıdır. Hazır bir fiyat vermiyoruz; keşifte altyapı incelenir ve süre ile fiyat sistem kapsamı netleştikten sonra paylaşılır.',
+      },
+    ],
+    related: ['cati-arazi', 'isi-pompasi', 'elektrik-altyapi-bakimi'],
   },
   {
     slug: 'isi-pompasi',
@@ -427,14 +514,14 @@ const services = [
     title: 'Isı Pompası Sistemleri',
     seoTitle: 'Isı Pompası Kurulumu | Soma Manisa',
     seoDescription:
-      "Soma ve Manisa'da hava kaynaklı ısı pompası kurulumu. GES ile entegre çözümle ısıtma, soğutma ve sıcak su elektriğini güneşten karşılayın.",
+      "Soma ve Manisa'da hava kaynaklı ısı pompası kurulumu. Isı kaybı hesabı, doğru kapasite seçimi ve GES entegrasyonu için ücretsiz keşif.",
     photo: '/isi-pompasi.webp',
     photoAlt: 'Isı pompası - çatısında güneş panelleri bulunan evin yanında hava kaynaklı ısı pompası dış ünitesi',
-    subtitle: 'Isıtma ve soğutma elektriğinizi güneşten karşılayın, hava kaynaklı ısı pompasıyla konforu düşük işletme maliyetiyle yaşayın.',
+    subtitle: 'Hava kaynaklı ısı pompasıyla evinizi ısıtın, soğutun ve sıcak su üretin; çalışma elektriğini çatınızdaki GES ile desteklemek de mümkün.',
     description:
       'Isı pompası, havadaki ısı enerjisini kullanarak kışın evinizi ısıtan, yazın serinleten ve sıcak kullanım suyu üreten verimli bir sistemdir. RenEl olarak hava kaynaklı ısı pompalarını, binanızın ısı kaybı hesabına göre doğru kapasitede seçiyor; kurulum ve devreye almayı uçtan uca üstleniyoruz.',
     description2:
-      'Isı pompası çalışırken elektrik tükettiği için en büyük avantajı GES ile birlikte ortaya çıkar: ısıtma ve soğutma için gereken elektriği çatınızdaki güneş enerjisi sisteminden karşılayarak işletme maliyetinizi en aza indirebilirsiniz. Mevcut GES\'inize ısı pompası ekleyebilir ya da ikisini birlikte tasarlayabiliriz.',
+      "Isı pompası çalışırken elektrik tükettiği için GES ile birlikte düşünülmesi anlamlıdır: ısıtma ve soğutma için gereken elektriğin bir bölümünü çatınızdaki güneş enerjisi sisteminden karşılayabilirsiniz. Güneş üretimi ile ısıtma ihtiyacı aynı saatlerde ve aynı mevsimde yoğunlaşmadığı için bu oran binaya ve sisteme göre değişir; mevcut GES'inize ısı pompası eklemeyi ya da ikisini birlikte tasarlamayı keşifte konuşuruz.",
     features: [
       'Hava kaynaklı (havadan suya / havadan havaya) ısı pompası',
       'Isıtma, soğutma ve sıcak kullanım suyu',
@@ -444,6 +531,89 @@ const services = [
       'Kurulum, devreye alma ve periyodik bakım',
     ],
     waMessage: 'Merhaba, ısı pompası sistemi hakkında bilgi almak istiyorum. Evim/işyerim için ısıtma-soğutma çözümü ve GES entegrasyonu konusunda teklif alabilir miyim?',
+    whoNeeds: [
+      'Kömür, odun veya elektrikli ısıtıcı kullanan ve ısıtma sistemini yenilemek isteyen konut sahipleri',
+      'Doğalgaz kombisine alternatif araştıran müstakil ev ve villa sahipleri',
+      'Isıtma ve soğutmayı tek sistemden yönetmek isteyen konut ve küçük işyeri sahipleri',
+      'Çatısında GES bulunan ve ısıtma-soğutma elektriğini kendi üretimiyle desteklemek isteyenler',
+      'Yeni yapı yaptıran ve ısıtma sistemini proje aşamasında seçmek isteyenler',
+      'Kapasite seçimini ısı kaybı hesabına dayandırmak isteyen ofis ve küçük ticari mekanlar',
+    ],
+    scope: [
+      {
+        title: 'Isı kaybı hesabı ve kapasite seçimi',
+        text: 'Binanın ısı kaybı; yalıtım durumu, pencere ve duvar yapısı, ısıtılacak alan ve kat yüksekliği gibi verilerle hesaplanır. Cihaz kapasitesi bu hesaba göre seçilir; olması gerekenden büyük ya da küçük seçilen bir cihaz hem konforu hem verimi olumsuz etkiler.',
+      },
+      {
+        title: 'Havadan suya ve havadan havaya sistemler',
+        text: 'Havadan suya sistem ısıyı su devresine aktarır; yerden ısıtma, fan-coil veya radyatörle ısıtma ve sıcak kullanım suyu üretimi için uygundur. Havadan havaya sistem ise iç ünitelerle ısıtma ve soğutmayı doğrudan hava üzerinden yapar. Hangisinin uygun olduğu binanın mevcut tesisatına ve beklentinize bağlıdır.',
+      },
+      {
+        title: 'Isıtma dağıtımı ile uyum',
+        text: 'Isı pompaları düşük su sıcaklıklarında daha verimli çalışır; bu yüzden yerden ısıtma ve fan-coil ile iyi uyum sağlar. Radyatörlü mevcut tesisatlarda radyatör yüzeyinin yeterli olup olmadığı ısı kaybı hesabıyla kontrol edilir.',
+      },
+      {
+        title: 'Sıcak kullanım suyu',
+        text: 'Havadan suya sistemlerde sıcak kullanım suyu için depo (boyler) tasarıma eklenir. Depo hacmi, evde yaşayan kişi sayısına ve su kullanım alışkanlığına göre belirlenir.',
+      },
+      {
+        title: 'GES entegrasyonu',
+        text: "Isı pompasının çalışma elektriği çatıdaki GES ile birlikte planlanır. Mevcut GES'iniz varsa üretim ve tüketim saatleri incelenerek ısı pompasının eklenip eklenemeyeceği değerlendirilir; ikisini birlikte kuracaksanız panel sayısı ısı pompasının elektrik tüketimi de hesaba katılarak belirlenir.",
+      },
+      {
+        title: 'Dış ünite yerleşimi, kurulum ve bakım',
+        text: 'Dış ünitenin konumu hava akışı, gürültü ve boru ile kablo mesafesi gözetilerek seçilir. Kurulumun ardından sistem devreye alınır; periyodik bakım ihtiyacı cihaz tipine göre keşifte konuşulur.',
+      },
+    ],
+    process: [
+      {
+        title: 'Bina ve mevcut ısıtma bilgisi',
+        text: 'Bina tipi, ısıtılacak ve soğutulacak yaklaşık alan (m²) ile mevcut ısıtma yönteminiz (doğalgaz, kömür veya odun, klima, elektrikli ısıtıcı vb.) konuşulur. Alanı tam bilmiyorsanız yaklaşık değer yeterlidir.',
+      },
+      {
+        title: 'Sahada inceleme',
+        text: 'Binanın yalıtım durumu, mevcut ısıtma tesisatı (yerden ısıtma, radyatör, fan-coil) ve dış ünite için uygun yer incelenir. Çatıda GES varsa ya da planlanıyorsa o da değerlendirilir.',
+      },
+      {
+        title: 'Isı kaybı hesabı ve sistem seçimi',
+        text: 'Hesaba göre sistem tipi ve cihaz kapasitesi belirlenir. GES entegrasyonu isteniyorsa ısı pompasının elektrik tüketimi panel planına eklenir.',
+      },
+      {
+        title: 'Teklif',
+        text: 'Ekipman ve işin kapsamı teklifle netleştirilir. Isı pompası için hazır bir fiyat yoktur; keşif sonrası projeye göre belirlenir.',
+      },
+      {
+        title: 'Kurulum ve devreye alma',
+        text: 'Cihaz, tesisat bağlantıları ve elektrik hattı kurulur; sistem sahada devreye alınır. Süre sistem kapsamına bağlıdır, keşifte netleşir.',
+      },
+    ],
+    faq: [
+      {
+        q: 'Isı pompası nasıl çalışır, klimadan farkı nedir?',
+        a: 'Isı pompası ısıyı üretmek yerine dış havadan alıp binaya taşır; bu yüzden harcadığı elektriğe kıyasla daha fazla ısı sağlayabilir. Havadan havaya ısı pompası, çalışma prensibi bakımından ısıtma yapabilen bir klimaya benzer. Havadan suya sistemde ise ısı suya aktarılır ve yerden ısıtma, fan-coil, radyatör ile sıcak kullanım suyunda kullanılabilir.',
+      },
+      {
+        q: 'Soğuk havalarda ısı pompası yeterli olur mu?',
+        a: 'Dış hava soğudukça ısı pompasının verimi düşer. Bu yüzden kapasite seçiminde yalnızca binanın ısı kaybı değil, bölgenin kış koşulları da dikkate alınır. Cihazın hangi dış sıcaklıklara kadar çalıştığı modelin teknik verisine bağlıdır; sizin binanız için uygun seçim keşifte yapılır.',
+      },
+      {
+        q: 'Mevcut radyatörlerimle çalışır mı?',
+        a: 'Isı pompası düşük su sıcaklığıyla daha verimli çalıştığı için radyatörlerin yüzey alanı belirleyici olur. Mevcut radyatörlerin binanın ısı kaybını bu sıcaklıkta karşılayıp karşılamadığı keşifte hesaplanır. Yetmiyorsa radyatör yüzeyini artırmak ya da fan-coil veya yerden ısıtma gibi seçenekler değerlendirilir.',
+      },
+      {
+        q: 'Isıtma elektriğinin tamamını GES karşılar mı?',
+        a: 'Bunu önceden vaat etmiyoruz. Isıtma ihtiyacı en çok kışın ve akşam-gece saatlerinde artarken güneş üretimi bu dönemlerde düşüktür; yazın soğutmada ise üretim ve tüketim daha çok örtüşür. GES, ısı pompasının elektriğinin bir bölümünü karşılar; oran binaya, panel sayısına ve şebeke bağlantı düzenine göre değişir ve keşifte birlikte değerlendirilir.',
+      },
+      {
+        q: 'Isı pompası güneş enerjili su ısıtıcı (kollektör, termosifon) ile aynı şey mi?',
+        a: 'Hayır. Isı pompası havadaki ısıyı elektrik yardımıyla bina için kullanılır hale getirir. Güneş kollektörü veya termosifon ise suyu doğrudan güneşin ısısıyla ısıtır. Bu sayfadaki hizmet, hava kaynaklı ısı pompası kurulumu ve istenirse bunu besleyen GES entegrasyonudur.',
+      },
+      {
+        q: 'Kurulum ne kadar sürer ve fiyat nasıl belirlenir?',
+        a: 'Süre sistem kapsamına bağlıdır ve keşifte netleşir. Fiyat için hazır bir aralık yoktur; cihaz kapasitesi, tesisat durumu ve GES entegrasyonunun olup olmaması gibi etkenlere göre keşif sonrası projeye özel belirlenir.',
+      },
+    ],
+    related: ['cati-arazi', 'ev-sarj'],
   },
   {
     slug: 'ges-bakim-onarim',
@@ -563,11 +733,14 @@ const services = [
     slug: 'elektrik-altyapi-bakimi',
     icon: Zap,
     title: 'Elektrik Altyapı Bakımı',
+    seoTitle: 'Trafo ve Pano Bakımı | Soma Manisa',
+    seoDescription:
+      "Soma ve Manisa'da trafo, AG/OG pano ve dağıtım şebekesi bakım onarımı: bakım planı, test ve ölçüm, arıza tespiti ve onarım.",
     photoAlt: 'Elektrik altyapı bakımı - trafo ve AG/OG pano bakım onarım',
     photo: '/elektrik-altyapi-bakimi.webp',
     subtitle: 'Trafo, pano ve dağıtım şebekesi bakım onarımıyla elektrik altyapınızın güvenli ve kesintisiz çalışmasını sağlıyoruz.',
     description:
-      'Elektrik altyapısının güvenli ve verimli çalışması için trafo, AG/OG panoları ve dağıtım şebekesinin düzenli bakımı kritik önem taşır. RenEl olarak tüm bu bileşenlerin periyodik kontrolünü, bakımını ve onarımını uzman ekibimizle yürütüyoruz.',
+      'Elektrik altyapısının güvenli ve verimli çalışması için trafo, AG/OG panoları ve dağıtım şebekesinin düzenli bakımı kritik önem taşır. RenEl olarak tüm bu bileşenlerin bakımını ve onarımını uzman ekibimizle yürütüyoruz.',
     description2:
       'AG (alçak gerilim) ve OG (orta gerilim) sistemlerde standartlara uygun bakım ve onarım hizmeti sunan ekibimiz, planlı bakımlarla beklenmedik arızaların ve üretim kayıplarının önüne geçer.',
     features: [
@@ -579,7 +752,89 @@ const services = [
       'Standartlara uygun mühendislik hizmeti',
     ],
     waMessage: 'Merhaba, trafo, pano ve elektrik altyapısı bakım onarım hizmeti hakkında bilgi almak istiyorum.',
-    related: ['trafo-isletme-sorumlulugu'],
+    whoNeeds: [
+      'Kendi trafosu veya OG hücresi bulunan sanayi, maden ve imalat tesisleri',
+      'Trafo ve AG/OG panosu bulunan GES santral işletmecileri',
+      'Sulama, soğuk hava deposu ve çiftlik gibi trafolu tarımsal işletmeler',
+      'Panolarında sık sık şalter atması, ısınma ya da arıza yaşayan işletmeler',
+      'Bakım kaydı olmayan ya da bakımı uzun süredir yapılmamış tesislerin sahipleri',
+      'Planlı bakımla beklenmedik kesinti ve üretim kaybını azaltmak isteyen işletmeler',
+    ],
+    scope: [
+      {
+        title: 'Trafo bakım ve onarımı',
+        text: 'Trafonun genel durumu, bağlantı noktaları, koruma ve gösterge elemanları kontrol edilir; tespit edilen arızalar giderilir. Kapsam trafonun tipine, gücüne ve mevcut durumuna göre keşifte belirlenir.',
+      },
+      {
+        title: 'OG pano ve hücre bakımı',
+        text: 'Orta gerilim hücrelerinin ve koruma düzeninin kontrolü, bakımı ve gerektiğinde onarımı yapılır. OG tesiste çalışma için enerji kesintisi gerekir; bakım tarihi işletmenizin üretim programına göre planlanır.',
+      },
+      {
+        title: 'AG pano bakım onarımı',
+        text: 'Alçak gerilim panolarında bağlantı sıkılığı, ısınma izleri, koruma elemanları ve pano içi düzen kontrol edilir; arızalı ya da yıpranmış elemanlar onarılır veya değiştirilir.',
+      },
+      {
+        title: 'Dağıtım şebekesi kontrolü',
+        text: 'Tesis içi dağıtım hatları, kablo güzergâhları ve bağlantı noktaları gözle ve ölçümle kontrol edilir; bakım gerektiren bölümler listelenir.',
+      },
+      {
+        title: 'Periyodik test ve ölçümler',
+        text: 'Bakım sırasında ve periyodik olarak yapılan ölçümlerle tesisin elektriksel durumu kayıt altına alınır. Hangi testlerin yapılacağı tesisin yapısına göre belirlenir.',
+      },
+      {
+        title: 'Arıza tespiti ve onarım',
+        text: 'Beklenmedik bir arıza ya da kesinti olduğunda sorunun trafoda, panoda ya da dağıtım hattında olup olmadığı ayrıştırılır; onarım ve devreye alma yapılır.',
+      },
+    ],
+    process: [
+      {
+        title: 'Tesis ve talep bilgisi',
+        text: 'Tesis türü, ilçe, trafo sayısı ve gücü, daha önce yapılmış bakım ve karşılaştığınız sorun konuşulur. Trafo gücünü bilmiyorsanız tesis türü ve ilçe yeterlidir.',
+      },
+      {
+        title: 'Sahada durum tespiti',
+        text: 'Trafo, panolar ve dağıtım hattı yerinde incelenir; bakım ya da onarım gerektiren noktalar belirlenir.',
+      },
+      {
+        title: 'Bakım planı ve kesinti koordinasyonu',
+        text: 'Yapılacak işler ve gerekli enerji kesintisi işletmenizin programına göre planlanır. Bu tür durumlarda enerji sağlayan kuruluşla koordinasyon gerekebilir.',
+      },
+      {
+        title: 'Bakım ve onarım',
+        text: 'Çalışma, tesis enerjisiz ve güvenlik önlemleri alınmış durumdayken yapılır; ölçümler alınır, arızalar giderilir, sistem tekrar devreye alınır.',
+      },
+      {
+        title: 'Bulguların bildirilmesi ve takip',
+        text: 'Yapılan işler ve bulgular size bildirilir; bir sonraki bakım zamanı tesisin durumuna göre birlikte belirlenir.',
+      },
+    ],
+    faq: [
+      {
+        q: 'Trafo ve pano bakımı neden gerekli?',
+        a: 'Trafo, OG hücreleri ve panolar yıllarca kesintisiz çalışsa da bağlantılar gevşeyebilir, toz ve nem birikebilir, koruma elemanları yıpranabilir. Bunlar çoğu zaman belirti vermeden ilerler ve bir gün plansız bir kesintiye dönüşür. Planlı bakım, sorunu üretim durmadan önce yakalamayı amaçlar.',
+      },
+      {
+        q: 'Bakım sırasında elektrik kesilir mi?',
+        a: 'Orta gerilim tarafında çalışmak için genellikle tesisin enerjisiz hale getirilmesi gerekir. Bu nedenle bakım tarihi ve süresi, üretim ya da işletme programınızı en az aksatacak şekilde planlanır. Kesintinin ne kadar süreceği işin kapsamına bağlıdır ve keşifte netleşir.',
+      },
+      {
+        q: 'Elektrik altyapı bakımı ile trafo işletme sorumluluğu aynı şey mi?',
+        a: 'Hayır. Elektrik altyapı bakımı fiziksel kontrol, bakım, onarım ve arıza müdahalesidir. Trafo işletme sorumluluğu ise EMO belgeli bir elektrik mühendisinin yürüttüğü mühendislik gözetimi, manevra düzeni ve kayıt işidir. Bakım yapılırken teçhizatın güvenli teslimi de işletme sorumlusunun koordinasyonuyla yürür. İki hizmet birbirini tamamlar ama ayrı ayrı alınır.',
+      },
+      {
+        q: 'Hangi belirtilerde bakım yaptırmalıyım?',
+        a: 'Şalter ya da sigortaların sık atması, pano veya kablolarda ısınma ve renk değişimi, anormal ses ya da koku, trafoda sızıntı veya normalden farklı gürültü gibi belirtiler bakım gerektirebilir. Ancak belirti vermeyen sorunlar da olur; bu yüzden uzun süredir bakım görmemiş tesislerde belirti beklemeden kontrol yaptırmak daha sağlıklıdır.',
+      },
+      {
+        q: 'GES santralimizin trafo ve panoları da bu kapsamda mı?',
+        a: 'Evet. GES bakımı panel, invertör, kablolama ve saha tarafını kapsar; santralin trafo ile AG/OG pano tarafı ise elektrik altyapı bakımı hizmetimizin konusudur. Santraliniz için iki bakımı birlikte planlayabiliriz.',
+      },
+      {
+        q: 'Bu bakım, elektrik tesisatı periyodik kontrolünün yerine geçer mi?',
+        a: 'Hayır. İş sağlığı ve güvenliği mevzuatı kapsamındaki periyodik kontroller ayrı bir yükümlülüktür ve yetkili kişilerce yapılması gerekir. Bakım hizmeti bunun yerine geçmez; ancak bakımda tespit edilen bulgular kontrol sürecinize girdi olabilir. Tesisiniz için hangi kontrollerin gerektiğini ilgili yetkili kuruluşlardan teyit etmenizi öneririz.',
+      },
+    ],
+    related: ['trafo-isletme-sorumlulugu', 'ges-bakim-onarim', 'enerji-danismanlik'],
   },
   {
     slug: 'trafo-isletme-sorumlulugu',
@@ -708,13 +963,16 @@ const services = [
     slug: 'proje-danismanlik',
     icon: ClipboardList,
     title: 'Proje Danışmanlığı',
+    seoTitle: 'GES Danışmanlığı | Soma Manisa',
+    seoDescription:
+      "Soma ve Manisa'da GES proje danışmanlığı: fizibilite, yıllık üretim tahmini, mühendislik tasarımı, lisanssız üretim ve şebeke bağlantı süreci.",
     photoAlt: 'GES proje danışmanlığı - mühendisler fizibilite ve yatırım analizi yapıyor',
     photo: '/proje-danismanlik.webp',
     subtitle: 'GES yatırımınızı doğru planlamak için fizibilite, mühendislik tasarımı ve mevzuat danışmanlığı.',
     description:
-      'Güneş enerjisi yatırımına karar vermeden önce doğru verilere ve bağımsız bir mühendislik görüşüne ihtiyaç duyulur. RenEl olarak yatırımcılara fizibilite analizi, yıllık üretim tahmini ve yatırım geri dönüş hesabı sunuyoruz.',
+      'Güneş enerjisi yatırımına karar vermeden önce sahaya, tüketime ve mevzuata dair doğru verilere ihtiyaç duyulur. RenEl olarak yatırımcılara fizibilite analizi, yıllık üretim tahmini ve yatırım geri dönüş hesabı hazırlıyoruz; hesapların hangi varsayımlara dayandığını da açıkça belirtiyoruz.',
     description2:
-      'Teşvik mekanizmaları, lisanssız üretim mevzuatı ve şebeke bağlantı süreçleri konularında da rehberlik ediyoruz. Projenizin her aşamasında yanınızda olarak doğru kararları almanıza destek sağlıyoruz.',
+      'Danışmanlık yalnızca hesaptan ibaret değildir: proje tasarımı ve mühendislik, lisanssız üretim mevzuatı, şebeke bağlantı süreci ve destek programlarına dair genel çerçeve de kapsamdadır. Ekibimiz elektrik piyasası mevzuatı, resmi kurum süreçleri ve bağlantı anlaşmaları alanlarında deneyime sahiptir; bu birikimi yatırım kararınızın teknik ve idari tarafına taşıyoruz.',
     features: [
       'Fizibilite analizi ve üretim tahmini',
       'Yatırım geri dönüş hesabı',
@@ -724,11 +982,104 @@ const services = [
       'Şebeke bağlantı süreci yönetimi',
     ],
     waMessage: 'Merhaba, GES proje danışmanlığı hakkında bilgi almak istiyorum. Fizibilite ve yatırım analizi için görüşme talep ediyorum.',
+    whoNeeds: [
+      'Arazi ya da çatı tipi GES yatırımına karar vermeden önce teknik ve mali tablo görmek isteyen yatırımcılar',
+      'Birden fazla çatı veya arsa arasında hangisinin uygun olduğunu karşılaştırmak isteyen mülk sahipleri',
+      'Mevcut tesislerine GES eklemeyi planlayan sanayi, tarım ve ticari işletmeler',
+      'Şebeke bağlantısı, lisanssız üretim ve resmi süreçlerin nasıl işlediğini öğrenmek isteyenler',
+      'Tarımsal sulama GES için destek programlarını genel çerçevede anlamak isteyen çiftçiler',
+      'Kendi adlarına yürütülen bir GES projesinde teknik denetim ve kalite kontrol arayan işverenler',
+    ],
+    scope: [
+      {
+        title: 'Fizibilite ve yıllık üretim tahmini',
+        text: 'Arazi ya da çatının yönü, eğimi, gölgelenmesi ve şebeke bağlantı noktası incelenir; yıllık üretim bu verilere göre tahmin edilir. Tahmin, sahaya özgü koşullara bağlı olduğundan kesin bir garanti değil, mühendislik hesabıdır.',
+      },
+      {
+        title: 'Yatırım geri dönüş hesabı',
+        text: 'Hesap; tüketim, tahmini üretim ve elektrik tarifelerine dayanır. Tarifeler periyodik olarak değiştiği için hesabın hangi varsayımlarla yapıldığı açıkça belirtilir ve varsayımlar değiştiğinde sonucun nasıl etkileneceği birlikte değerlendirilir.',
+      },
+      {
+        title: 'Proje tasarımı ve mühendislik',
+        text: 'Sistem gücü, panel yerleşimi, invertör ve bağlantı çözümü belirlenir; TC lisanslı elektrik mühendislik projesi hazırlanır. Tasarım, yatırımın amacına göre (öz tüketim, depolama, sulama vb.) şekillenir.',
+      },
+      {
+        title: 'Lisanssız üretim ve şebeke bağlantı süreci',
+        text: 'Lisanssız üretim mevzuatının ve şebeke bağlantı sürecinin hangi aşamada ne gerektirdiği anlatılır ve süreç yönetilir. Kurallar zaman içinde değiştiği için güncel durum keşifte netleştirilir; bağlantı onayı dağıtım şirketinin sürecine tabidir.',
+      },
+      {
+        title: 'Destek programlarına genel çerçeve',
+        text: 'Destek ve hibe programlarının uygunluğu başvuru sahibine ve programın güncel şartlarına bağlıdır. Hangi programın size uyabileceğini genel çerçevede konuşuruz; kesin şartları ilgili kurumun güncel duyurusundan teyit etmenizi öneririz.',
+      },
+      {
+        title: 'İşveren mühendisliği ve kalite kontrol',
+        text: 'Enerji projelerinde işveren adına teknik denetim ve kalite kontrol çalışması yapıyoruz. Kapsam, projenin büyüklüğüne ve talebe göre belirlenir.',
+      },
+    ],
+    process: [
+      {
+        title: 'Hedef ve temel bilgiler',
+        text: 'İlgilendiğiniz GES türü, arazi veya çatı büyüklüğü ya da hedef kapasite ve yatırımdan beklentiniz konuşulur. Bilgi eksikse yaklaşık değerlerle başlanır.',
+      },
+      {
+        title: 'Veri toplama',
+        text: 'Elektrik faturaları ve tüketim bilgisi, arazi ya da çatı bilgisi ve varsa şebeke bağlantı durumu toplanır.',
+      },
+      {
+        title: 'Saha incelemesi',
+        text: 'Sahada alan, gölgelenme ve bağlantı noktası incelenir; hesabın dayanacağı veriler netleştirilir.',
+      },
+      {
+        title: 'Fizibilite ve hesapların sunulması',
+        text: 'Üretim tahmini ve geri dönüş hesabı, varsayımlarıyla birlikte size sunulur. Seçenekler (kapasite, çatı veya arazi, depolama) birlikte karşılaştırılır.',
+      },
+      {
+        title: 'Tasarım, başvuru ve uygulama takibi',
+        text: 'Karar sonrası mühendislik projesi hazırlanır, şebeke bağlantı süreci yürütülür. Kurulumu bizimle yapmanız halinde süreç kurulum hizmetiyle devam eder.',
+      },
+    ],
+    faq: [
+      {
+        q: 'GES yatırımına karar vermeden önce neler incelenmeli?',
+        a: 'Elektrik tüketiminiz ve faturanız, kullanılabilir çatı veya arazi alanı, gölgelenme, şebeke bağlantı noktası ve yatırımın amacı (kendi tüketiminiz, sulama, depolama vb.) birlikte incelenmelidir. Sadece panel sayısına bakmak eksik bir resim verir. Danışmanlıkta bu verilerin tamamı toplanır ve karar için karşılaştırılabilir hale getirilir.',
+      },
+      {
+        q: 'Fizibilite çalışması ne içerir?',
+        a: 'Sahanın yönü, eğimi ve gölgelenmesine göre yıllık üretim tahmini, tüketimle ilişkisi, sistemin büyüklük seçenekleri ve geri dönüş hesabı yer alır. Kapsam yatırımın büyüklüğüne göre genişler. Hesabın varsayımları açıkça yazılır; çünkü tarifeler ve tüketim değiştiğinde sonuç da değişir.',
+      },
+      {
+        q: 'Geri dönüş süresini önceden söyleyebilir misiniz?',
+        a: 'Sayı vermiyoruz; çünkü geri dönüş süresi tarifeye, tüketim profiline, sistem büyüklüğüne ve ödeme koşullarına göre değişir. Danışmanlıkta sizin verilerinizle hesap yapılır ve hangi varsayımın sonucu ne kadar etkilediği gösterilir. Bu, genel bir rakamdan daha güvenilir bir karar zemini sağlar.',
+      },
+      {
+        q: 'Lisanssız üretim ve şebeke bağlantı sürecinde ne yapıyorsunuz?',
+        a: 'Sürecin hangi aşamada ne gerektirdiğini, hangi belgelerin hazırlanacağını ve dağıtım şirketiyle hangi adımların atılacağını netleştiriyor, süreci yönetiyoruz. Mevzuat zaman içinde değişebildiği için güncel kuralları keşif aşamasında birlikte değerlendiriyoruz. Bağlantı onayı dağıtım şirketinin sürecine bağlı olduğundan takvimi kurulum süresinden ayrı planlamak gerekir.',
+      },
+      {
+        q: 'Hibe veya destek programlarından yararlanabilir miyim?',
+        a: 'Uygunluk; başvuru sahibine, yatırımın türüne ve programın güncel şartlarına bağlıdır. Program adı, oran ya da tarih bilgisi veremiyoruz; güncel şartları ilgili kurumun duyurusundan teyit etmenizi öneririz. Yatırımınızın bu çerçevede nasıl değerlendirilebileceğini ekibimizle görüşebilirsiniz.',
+      },
+      {
+        q: 'İşveren mühendisliği ve teknik denetim hizmeti veriyor musunuz?',
+        a: "Evet. Enerji projelerinde işveren adına teknik denetim ve kalite kontrol çalışmaları yürütüyoruz. Bu çalışmalardan biri Manisa'da 34,5 kV, 30 km uzunluğundaki bir enerji nakil hattının drone destekli denetimidir; ayrıntısı proje sayfasındadır.",
+      },
+    ],
+    related: ['cati-arazi', 'sulama', 'enerji-danismanlik'],
+    links: [
+      {
+        to: '/projelerimiz/13-5-mw-enerji-nakil-hatti-denetimi',
+        label: 'Enerji nakil hattı teknik denetimi (13,5 MW)',
+        text: "Manisa'da 126 direk ve 30 km hat uzunluğundaki 34,5 kV hattın drone destekli, adım adım kalite denetimi.",
+      },
+    ],
   },
   {
     slug: 'enerji-danismanlik',
     icon: FileBarChart,
     title: 'Enerji Danışmanlığı',
+    seoTitle: 'Enerji Danışmanlığı | Soma Manisa',
+    seoDescription:
+      "Soma ve Manisa'da elektrik faturası analizi, reaktif ceza kontrolü, abonelik işlemleri ve perakende satış sözleşmesi takibi için enerji danışmanlığı.",
     photoAlt: 'Enerji danışmanlığı - elektrik faturası analizi ve reaktif enerji izleme',
     photo: '/enerji-danismanlik.webp',
     subtitle: 'Elektrik faturalarınızdan reaktif ceza risklerine kadar enerji giderlerinizi uzman gözüyle takip ediyoruz.',
@@ -745,6 +1096,96 @@ const services = [
       'Risk analizi, keşif ve saha incelemeleri',
     ],
     waMessage: 'Merhaba, enerji danışmanlığı hizmetleriniz hakkında bilgi almak istiyorum. Elektrik faturası ve reaktif enerji kontrolü konusunda görüşmek istiyorum.',
+    whoNeeds: [
+      'Faturasında reaktif enerji bedeli görünen sanayi ve ticari işletmeler',
+      'Motor, pompa, asansör veya trafo gibi endüktif yükleri fazla olan tesisler',
+      'Abonelik açılışı, tarife grubu ya da sözleşme gücü konusunda emin olmayan işletmeler',
+      'Perakende satış sözleşmesinin süresini, fiyat koşullarını ve yenileme tarihini takip etmek isteyenler',
+      'Birden fazla sayaç veya aboneliği olan ve faturaları düzenli kontrol ettirmek isteyen işletmeler',
+      'GES yatırımından önce mevcut elektrik tüketim ve fatura yapısını anlamak isteyenler',
+    ],
+    scope: [
+      {
+        title: 'Elektrik faturası kontrolü ve analizi',
+        text: 'Faturalar kalem kalem incelenir: tüketim, tarife grubu, dağıtım ve enerji bedelleri, ek ücretler. Anormal artışlar ve tutarsız kalemler belirlenir, bulgular rapor halinde sunulur.',
+      },
+      {
+        title: 'Reaktif enerji izleme ve ceza kontrolü',
+        text: 'Reaktif enerji tüketimi izlenir ve ceza sınırına yaklaşan ya da sınırı aşan dönemler tespit edilir. Reaktif enerji bedeli ve ceza riski faturaya göre değerlendirilir.',
+      },
+      {
+        title: 'Abonelik işlemleri',
+        text: 'Elektrik abonelik işlemleri danışmanlık kapsamındadır. İşlemler resmi kurum ve dağıtım şirketi süreçlerine tabidir.',
+      },
+      {
+        title: 'Perakende satış sözleşmelerinin takibi',
+        text: 'Sözleşmenin süresi, yenileme tarihi, fiyat koşulları ve erken sonlandırma koşulları takip edilir.',
+      },
+      {
+        title: 'Risk analizi',
+        text: 'Fatura ve sözleşme kaynaklı mali riskler (reaktif ceza, yanlış tarife grubu, sözleşme gücü uyumsuzluğu, süresi geçen sözleşme) listelenir ve öncelik sırasına konur.',
+      },
+      {
+        title: 'Keşif ve saha incelemesi',
+        text: 'Gerektiğinde sahada keşif ve inceleme yapılır; tespitler somut verilerle desteklenir.',
+      },
+    ],
+    process: [
+      {
+        title: 'Tesis ve sorun bilgisi',
+        text: 'İşletme ya da tesis türü, yaklaşık aylık elektrik faturası tutarı ve reaktif ceza, abonelik veya sözleşmeyle ilgili özel bir sorun olup olmadığı konuşulur.',
+      },
+      {
+        title: 'Belgelerin toplanması',
+        text: 'Son dönem faturaları, varsa perakende satış sözleşmesi ve abonelik bilgileri paylaşılır. Eksik belge ön görüşmede birlikte tamamlanır.',
+      },
+      {
+        title: 'Analiz',
+        text: 'Faturalar ve sözleşme koşulları incelenir; reaktif enerji durumu, tarife grubu ve sözleşme gücü değerlendirilir.',
+      },
+      {
+        title: 'Sahada inceleme',
+        text: 'Analiz sahada netleşmesi gereken bir noktaya işaret ediyorsa yerinde inceleme yapılır.',
+      },
+      {
+        title: 'Rapor ve takip',
+        text: 'Bulgular, riskler ve öneriler fatura analizi ve raporlama kapsamında sizinle paylaşılır.',
+      },
+    ],
+    faq: [
+      {
+        q: 'Reaktif enerji cezası nedir, neden gelir?',
+        a: 'Motor, pompa ve trafo gibi yükler aktif enerjinin yanında reaktif enerji de çeker. Reaktif enerji tüketimi mevzuatta belirlenen sınırları aştığında fatura ilave bir bedel içerir. Sınır değerleri ve hesaplama yöntemi mevzuata göre değiştiğinden güncel şartlar için faturanıza ve ilgili düzenlemeye bakmak gerekir; analizde faturanızdaki durum bu çerçevede değerlendirilir.',
+      },
+      {
+        q: 'Faturamda reaktif bedel çıkıyorsa ne yapmalıyım?',
+        a: 'Önce bedelin hangi dönemlerde ve ne büyüklükte geldiği incelenir. Sonra nedenin yük yapısından mı, kompanzasyondan mı kaynaklandığına bakılır. Gerekirse sahada keşif ve inceleme yapılır.',
+      },
+      {
+        q: 'Fatura analizi için hangi belgeler gerekir?',
+        a: 'Son dönem elektrik faturaları yeterli bir başlangıçtır. Perakende satış sözleşmeniz varsa onu da paylaşın; abonelik bilgisi ve sayaç numarası da işe yarar. Başka bir belge gerekirse ön görüşmede söyleriz.',
+      },
+      {
+        q: 'Abonelik işlemlerinde nasıl destek veriyorsunuz?',
+        a: 'Abonelik işlemleri, danışmanlık kapsamındaki konulardan biridir. İşlemlerin kendisi resmi kurum ve dağıtım şirketi süreçlerine tabi olduğundan gereklilikler duruma göre değişir; talebinizi ön görüşmede netleştiririz.',
+      },
+      {
+        q: 'Enerji danışmanlığı ile trafo işletme sorumluluğu aynı şey mi?',
+        a: 'Hayır. Trafo işletme sorumluluğu OG tesisin işletme güvenliğini, manevra düzenini ve kayıtlarını kapsar; enerji tüketiminin izlenmesi ve kompanzasyon denetimi bu sorumluluğun doğal parçası değildir. Reaktif ceza riski, fatura analizi ve sözleşme takibi enerji danışmanlığının konusudur.',
+      },
+      {
+        q: 'Fatura analizi tasarruf sağlar mı, GES ile ilişkisi nedir?',
+        a: 'Tasarruf garantisi vermiyoruz; ancak yanlış tarife grubu, gereksiz reaktif bedel ya da uygunsuz sözleşme gücü gibi kalemler analizde görünür hale gelir. Fatura yapınızı gördükten sonra GES değerlendirmesi isterseniz, tüketiminize göre yaklaşık sistem gücü için Tasarruf Hesaplayıcı\'yı kullanabilir ya da keşif için bizimle görüşebilirsiniz.',
+      },
+    ],
+    related: ['proje-danismanlik', 'elektrik-altyapi-bakimi', 'cati-arazi'],
+    links: [
+      {
+        to: '/tasarruf-hesaplayici',
+        label: 'Fatura tutarından GES ön hesabı',
+        text: 'Aylık fatura tutarınızdan yaklaşık sistem gücü, panel sayısı ve gereken alan için ön fikir; sonuç tahmindir, kesin değer keşifte belirlenir.',
+      },
+    ],
   },
 ]
 
