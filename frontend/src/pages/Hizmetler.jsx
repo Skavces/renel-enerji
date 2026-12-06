@@ -242,8 +242,8 @@ export default function Hizmetler() {
   return (
     <>
       <SEO
-        title="GES Kurulum, Bakım & Danışmanlık Hizmetleri | Soma Manisa"
-        description="Soma ve Manisa'da güneş enerjisi hizmetleri: tarımsal sulama GES, çatı ve arazi tipi GES, bağ evi depolamalı GES, EV şarj istasyonu, ısı pompası, GES bakım onarım, elektrik altyapı bakımı, trafo işletme sorumluluğu, proje ve enerji danışmanlığı."
+        title="GES Hizmetleri, Soma ve Manisa"
+        description="Soma ve Manisa'da tarımsal sulama, çatı ve arazi GES, bağ evi, EV şarj, ısı pompası, GES bakım, trafo işletme ve enerji danışmanlığı hizmetleri."
         jsonLd={hizmetlerJsonLd}
       />
       <PageHeader title="Hizmetler" />
