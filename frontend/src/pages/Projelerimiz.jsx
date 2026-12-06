@@ -27,7 +27,10 @@ export default function Projelerimiz() {
     load()
   }, [])
 
-  const totalKw = projects.reduce((sum, p) => sum + Number(p.kw), 0)
+  // shortcut: denetim projeleri slug'dan ayrılıyor (category alanı boş), kurulu güce katılmaz; kategori doldurulursa onunla değiştir
+  const totalKw = projects
+    .filter((p) => !p.slug.includes('denetim'))
+    .reduce((sum, p) => sum + Number(p.kw), 0)
 
   const jsonLd = projects.length > 0 ? {
     '@context': 'https://schema.org',
@@ -73,7 +76,7 @@ export default function Projelerimiz() {
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
           {[
             { v: projects.length.toString(), l: 'Tamamlanan Proje' },
-            { v: `${Math.round(totalKw * 10) / 10} kW`, l: 'Toplam Kurulu Güç' },
+            { v: `${(Math.round(totalKw * 10) / 10).toLocaleString('tr-TR')} kW`, l: 'Toplam Kurulu Güç' },
             { v: 'Manisa', l: 'Hizmet Bölgesi' },
           ].map(({ v, l }) => (
             <div key={l} className="text-center px-6 py-4">
