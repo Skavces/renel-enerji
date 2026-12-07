@@ -45,7 +45,7 @@ const pages = [
       'Profesyonel montaj ve elektrik bağlantısı',
       'TEDAŞ şebeke bağlantısı ve sayaç anlaşması',
       'Devreye alma ve sistem testi',
-      'Garanti kapsamında kurulum sonrası destek',
+      'İşçilik garantisi ve kurulum sonrası teknik destek',
     ],
     waMessage: 'Merhaba, anahtar teslim GES kurulumu hakkında bilgi almak istiyorum. Süreci detaylı anlatır mısınız?',
   },
@@ -118,7 +118,7 @@ const pages = [
     description:
       'Güneş enerjisi sisteminizin ömrü büyük ölçüde kullanılan ekipmanların kalitesine bağlıdır. RenEl olarak çalıştığımız her marka ve ürün; IEC, CE ve TSE gibi uluslararası standartlara sahip, tedarikçi garantili ve sahada kanıtlanmış ürünlerdir.',
     description2:
-      'Kullandığımız panellerde 25 yıl üretim garantisi, invertörlerde 5–10 yıl üretici garantisi standart olarak sunulmaktadır. Ucuz malzemeyle kısa vadeli çözüm sunmuyoruz.',
+      'Kullandığımız panellerde üreticinin 25 yıllık performans (güç) garantisi, invertörlerde 5–10 yıl üretici garantisi bulunur. Ucuz malzemeyle kısa vadeli çözüm sunmuyoruz.',
     features: [
       'IEC 61215 / IEC 61730 sertifikalı güneş panelleri',
       'CE belgeli invertörler (SMA, Huawei, Fronius vb.)',

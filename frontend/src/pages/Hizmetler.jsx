@@ -39,7 +39,7 @@ const categories = [
           'Şebeke entegrasyonu ve sayaç anlaşması',
           'Yıllık verim simülasyonu ve fizibilite',
           'TC lisanslı elektrik projesi',
-          'Montaj sonrası garanti ve bakım',
+          'Montaj sonrası işçilik garantisi ve bakım',
         ],
         photo: '/arazi-cati-tipi-ges.webp',
         highlight: true,

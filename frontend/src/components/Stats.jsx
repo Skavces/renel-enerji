@@ -52,7 +52,7 @@ export default function Stats() {
 
   const stats = [
     ...(projectCount === false ? [] : [{ value: projectCount, suffix: '', label: 'Tamamlanan Proje', sub: 'yayınlanan referans' }]),
-    { value: 25, suffix: ' Yıl', label: 'Panel Garantisi', sub: 'üretici garantisi' },
+    { value: 25, suffix: ' Yıl', label: 'Panel Performans Garantisi', sub: 'üretici garantisi' },
     { value: SERVICES.length, suffix: '', label: 'Hizmet Alanı', sub: 'farklı çözüm' },
   ]
 

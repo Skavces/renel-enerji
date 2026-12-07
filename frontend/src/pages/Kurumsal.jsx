@@ -43,7 +43,7 @@ const values = [
 const buildStats = (projectCount) => [
   // false = yüklenemedi: madde hiç basılmaz
   ...(projectCount === false ? [] : [{ value: projectCount ?? '—', label: 'Tamamlanan Proje' }]),
-  { value: '25 Yıl', label: 'Panel Garantisi' },
+  { value: '25 Yıl', label: 'Panel Performans Garantisi' },
   { value: String(SERVICES.length), label: 'Hizmet Alanı' },
   { value: '0₺', label: 'Keşif Ücreti' },
 ]
