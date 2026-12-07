@@ -28,9 +28,13 @@ export default function Projelerimiz() {
   }, [])
 
   // shortcut: denetim projeleri slug'dan ayrılıyor (category alanı boş), kurulu güce katılmaz; kategori doldurulursa onunla değiştir
-  const totalKw = projects
-    .filter((p) => !p.slug.includes('denetim'))
-    .reduce((sum, p) => sum + Number(p.kw), 0)
+  const isDenetim = (p) => p.slug.includes('denetim')
+  const sumKw = (list) => list.reduce((sum, p) => sum + Number(p.kw), 0)
+  const totalKw = sumKw(projects.filter((p) => !isDenetim(p)))
+  const consultKw = sumKw(projects.filter(isDenetim))
+  const fmtPower = (kw) => kw >= 1000
+    ? `${(Math.round(kw / 100) / 10).toLocaleString('tr-TR')} MW`
+    : `${(Math.round(kw * 10) / 10).toLocaleString('tr-TR')} kW`
 
   const jsonLd = projects.length > 0 ? {
     '@context': 'https://schema.org',
@@ -73,10 +77,11 @@ export default function Projelerimiz() {
 
       {/* Stats */}
       <section className="bg-gray-50 border-b border-gray-100 py-10">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-gray-100">
           {[
             { v: projects.length.toString(), l: 'Tamamlanan Proje' },
-            { v: `${(Math.round(totalKw * 10) / 10).toLocaleString('tr-TR')} kW`, l: 'Toplam Kurulu Güç' },
+            { v: fmtPower(totalKw), l: 'Toplam Kurulu Güç' },
+            { v: fmtPower(consultKw), l: 'Danışmanlık Verilen Kurulu Güç' },
             { v: 'Manisa', l: 'Hizmet Bölgesi' },
           ].map(({ v, l }) => (
             <div key={l} className="text-center px-6 py-4">
