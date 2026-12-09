@@ -26,6 +26,7 @@ const STATIC_URLS = [
   '/blog',
   '/sss',
   '/tasarruf-hesaplayici',
+  '/isi-pompasi-hesaplayici',
   '/iletisim',
   '/kvkk',
   '/neden-biz/muhendislik-altyapisi',

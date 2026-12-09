@@ -23,6 +23,7 @@ const BlogDetay = lazy(() => import('./pages/BlogDetay'))
 const SSS = lazy(() => import('./pages/SSS'))
 const Kvkk = lazy(() => import('./pages/Kvkk'))
 const TasarrufHesaplayici = lazy(() => import('./pages/TasarrufHesaplayici'))
+const IsiPompasiHesaplayici = lazy(() => import('./pages/IsiPompasiHesaplayici'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const AdminGateway = lazy(() => import('./pages/admin/AdminGateway'))
 
@@ -142,6 +143,7 @@ function PublicLayout() {
             <Route path="/sss" element={<SSS />} />
             <Route path="/kvkk" element={<Kvkk />} />
             <Route path="/tasarruf-hesaplayici" element={<TasarrufHesaplayici />} />
+            <Route path="/isi-pompasi-hesaplayici" element={<IsiPompasiHesaplayici />} />
             <Route path="/iletisim" element={<Iletisim />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

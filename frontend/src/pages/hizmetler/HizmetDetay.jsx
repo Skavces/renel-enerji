@@ -614,6 +614,13 @@ const services = [
       },
     ],
     related: ['cati-arazi', 'ev-sarj'],
+    links: [
+      {
+        to: '/isi-pompasi-hesaplayici',
+        label: 'Isı pompası kapasite hesaplayıcı',
+        text: 'İl, bina durumu, yalıtım ve alanınıza göre ön kapasite (kW) hesabı.',
+      },
+    ],
   },
   {
     slug: 'ges-bakim-onarim',
