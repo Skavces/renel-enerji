@@ -39,10 +39,19 @@ const hizmetlerDropdown = [
       { label: 'Enerji Danışmanlığı', to: '/hizmetler/enerji-danismanlik' },
     ],
   },
+]
+
+const hesaplamaDropdown = [
   {
-    category: 'Araçlar',
+    category: 'Güneş Enerjisi',
     items: [
       { label: 'Tasarruf Hesaplayıcı', to: '/tasarruf-hesaplayici' },
+    ],
+  },
+  {
+    category: 'Isıtma & Soğutma',
+    items: [
+      { label: 'Isı Pompası Kapasite Hesabı', to: '/isi-pompasi-hesaplayici' },
     ],
   },
 ]
@@ -51,6 +60,7 @@ const navLinks = [
   { label: 'Anasayfa', to: '/' },
   { label: 'Kurumsal', to: '/kurumsal' },
   { label: 'Hizmetler', to: '/hizmetler', dropdown: hizmetlerDropdown },
+  { label: 'Hesaplama Araçları', dropdown: hesaplamaDropdown },
   { label: 'Projelerimiz', to: '/projelerimiz' },
   { label: 'Referanslar', to: '/referanslar' },
   { label: 'Blog', to: '/blog' },
@@ -58,16 +68,29 @@ const navLinks = [
   { label: 'İletişim', to: '/iletisim' },
 ]
 
+function isDropdownActive(link, pathname) {
+  return link.to
+    ? pathname.startsWith(link.to)
+    : link.dropdown.some(group => group.items.some(item => item.to === pathname))
+}
+
 export default function Navbar() {
+  const { pathname, key: locationKey } = useLocation()
+  const [previousLocationKey, setPreviousLocationKey] = useState(locationKey)
   const [open, setOpen] = useState(false)
-  const [mobileHizmetlerOpen, setMobileHizmetlerOpen] = useState(false)
-  const [dropdownOpen, setDropdownOpen] = useState(false)
+  const [mobileOpenKey, setMobileOpenKey] = useState({})
+  const [openKey, setOpenKey] = useState(null)
   const [scrolled, setScrolled] = useState(false)
-  const { pathname } = useLocation()
   const isHome = pathname === '/'
   const transparent = isHome && !scrolled && !open
-  const dropdownRef = useRef(null)
   const closeTimer = useRef(null)
+
+  if (locationKey !== previousLocationKey) {
+    setPreviousLocationKey(locationKey)
+    setOpen(false)
+    setMobileOpenKey({})
+    setOpenKey(null)
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -75,31 +98,29 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  useEffect(() => {
-    setOpen(false)
-    setMobileHizmetlerOpen(false)
-  }, [pathname])
+  useEffect(() => () => clearTimeout(closeTimer.current), [locationKey])
 
-  function openDropdown() {
+  function openDropdown(key) {
     clearTimeout(closeTimer.current)
-    setDropdownOpen(true)
+    setOpenKey(key)
   }
 
-  function scheduleClose() {
-    closeTimer.current = setTimeout(() => setDropdownOpen(false), 120)
+  function scheduleClose(key) {
+    clearTimeout(closeTimer.current)
+    closeTimer.current = setTimeout(() => setOpenKey(current => current === key ? null : current), 120)
   }
 
   return (
     <>
       <nav className={`sticky top-0 z-50 transition-all duration-500 ${transparent ? 'bg-transparent' : 'bg-white shadow-lg'}`}>
-        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center h-24 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center h-24 gap-6">
           {/* Logo */}
           <Link to="/" className="flex items-center select-none" aria-label="RenEl Enerji Ana Sayfa">
-            <Logo textWhite={transparent} className="h-16 w-auto" />
+            <Logo textWhite={transparent} className="h-16 lg:h-14 xl:h-16 w-auto" />
           </Link>
 
           {/* Desktop links */}
-          <div className="hidden lg:flex items-center gap-5">
+          <div className="hidden lg:flex items-center gap-2.5 xl:gap-5">
             {navLinks.map(l => {
               if (!l.dropdown) {
                 return (
@@ -108,7 +129,7 @@ export default function Navbar() {
                     to={l.to}
                     end={l.to === '/'}
                     className={({ isActive }) =>
-                      `font-medium text-base transition-colors relative group ${
+                      `font-medium text-sm xl:text-base whitespace-nowrap transition-colors relative group ${
                         transparent
                           ? isActive ? 'text-[#448834] drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]' : 'text-white hover:text-[#448834] drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]'
                           : isActive ? 'text-[#448834]' : 'text-gray-700 hover:text-[#448834]'
@@ -125,38 +146,66 @@ export default function Navbar() {
                 )
               }
 
-              // Dropdown item
-              const isHizmetlerActive = pathname.startsWith('/hizmetler')
+              const isActive = isDropdownActive(l, pathname)
+              const dropdownOpen = openKey === l.label
+              const triggerClass = `font-medium text-sm xl:text-base whitespace-nowrap transition-colors relative group inline-flex items-center gap-1 ${
+                transparent
+                  ? isActive ? 'text-[#448834] drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]' : 'text-white hover:text-[#448834] drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]'
+                  : isActive ? 'text-[#448834]' : 'text-gray-700 hover:text-[#448834]'
+              }`
+              const triggerContent = (
+                <>
+                  {l.label}
+                  <ChevronDown
+                    size={14}
+                    aria-hidden="true"
+                    className={`transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''}`}
+                  />
+                  <span className={`absolute -bottom-1 left-0 h-0.5 bg-[#448834] transition-all duration-300 ${isActive ? 'w-full' : 'w-0 group-hover:w-full'}`} />
+                </>
+              )
               return (
                 <div
-                  key={l.to}
-                  ref={dropdownRef}
+                  key={l.label}
                   className="h-24 flex items-center"
-                  onMouseEnter={openDropdown}
-                  onMouseLeave={scheduleClose}
+                  onMouseEnter={() => openDropdown(l.label)}
+                  onMouseLeave={() => scheduleClose(l.label)}
+                  onBlur={event => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) {
+                      setOpenKey(current => current === l.label ? null : current)
+                    }
+                  }}
+                  onKeyDown={event => {
+                    if (event.key === 'Escape' && dropdownOpen) {
+                      event.currentTarget.firstElementChild.focus()
+                      setOpenKey(null)
+                    }
+                  }}
                 >
-                  <NavLink
-                    to={l.to}
-                    className={`font-medium text-base transition-colors relative group inline-flex items-center gap-1 ${
-                      transparent
-                        ? isHizmetlerActive ? 'text-[#448834] drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]' : 'text-white hover:text-[#448834] drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]'
-                        : isHizmetlerActive ? 'text-[#448834]' : 'text-gray-700 hover:text-[#448834]'
-                    }`}
-                  >
-                    {l.label}
-                    <ChevronDown
-                      size={14}
-                      className={`transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''}`}
-                    />
-                    <span className={`absolute -bottom-1 left-0 h-0.5 bg-[#448834] transition-all duration-300 ${isHizmetlerActive ? 'w-full' : 'w-0 group-hover:w-full'}`} />
-                  </NavLink>
+                  {l.to ? (
+                    <NavLink to={l.to} aria-expanded={dropdownOpen} className={triggerClass} onFocus={() => openDropdown(l.label)}>
+                      {triggerContent}
+                    </NavLink>
+                  ) : (
+                    <button
+                      type="button"
+                      aria-expanded={dropdownOpen}
+                      className={triggerClass}
+                      onClick={() => {
+                        clearTimeout(closeTimer.current)
+                        // Hover zaten açar; tıklama kapatırsa fareyle üstüne gelip tıklayan menüyü kaybeder. Kapatma: Esc / dışarı çıkma.
+                        setOpenKey(l.label)
+                      }}
+                    >
+                      {triggerContent}
+                    </button>
+                  )}
 
                   {/* Dropdown panel */}
                   {dropdownOpen && (
                     <div
                       className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-max max-w-[calc(100vw-3rem)] z-50"
-                      onMouseEnter={openDropdown}
-                      onMouseLeave={scheduleClose}
+                      onMouseEnter={() => openDropdown(l.label)}
                     >
                       <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-4">
                       <div className="flex flex-wrap gap-x-6 gap-y-4">
@@ -170,7 +219,7 @@ export default function Navbar() {
                                 <li key={item.to}>
                                   <Link
                                     to={item.to}
-                                    onClick={() => setDropdownOpen(false)}
+                                    onClick={() => setOpenKey(null)}
                                     className={`block px-2 py-1.5 rounded-lg text-sm transition-colors whitespace-nowrap ${
                                       pathname === item.to
                                         ? 'bg-[#448834]/10 text-[#448834] font-semibold'
@@ -194,7 +243,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 lg:hidden">
             <button
               className={`lg:hidden p-2 transition-colors ${transparent ? 'text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]' : 'text-gray-700'}`}
               onClick={() => { setOpen(o => !o); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
@@ -225,29 +274,35 @@ export default function Navbar() {
                 )
               }
 
-              const isHizmetlerActive = pathname.startsWith('/hizmetler')
+              const isActive = isDropdownActive(l, pathname)
+              const mobileDropdownOpen = Boolean(mobileOpenKey[l.label])
               return (
-                <div key={l.to} className="border-b border-gray-100">
+                <div key={l.label} className="border-b border-gray-100">
                   <button
-                    onClick={() => setMobileHizmetlerOpen(o => !o)}
-                    className={`w-full flex items-center justify-between font-medium py-2 transition-colors ${isHizmetlerActive ? 'text-[#448834]' : 'text-gray-700'}`}
+                    type="button"
+                    aria-expanded={mobileDropdownOpen}
+                    onClick={() => setMobileOpenKey(current => ({ ...current, [l.label]: !current[l.label] }))}
+                    className={`w-full flex items-center justify-between font-medium py-2 transition-colors ${isActive ? 'text-[#448834]' : 'text-gray-700'}`}
                   >
                     {l.label}
                     <ChevronDown
                       size={16}
-                      className={`transition-transform duration-200 ${mobileHizmetlerOpen ? 'rotate-180' : ''}`}
+                      aria-hidden="true"
+                      className={`transition-transform duration-200 ${mobileDropdownOpen ? 'rotate-180' : ''}`}
                     />
                   </button>
 
-                  {mobileHizmetlerOpen && (
+                  {mobileDropdownOpen && (
                     <div className="pb-2 pl-3 flex flex-col gap-3">
-                      <Link
-                        to={l.to}
-                        onClick={() => setOpen(false)}
-                        className="text-sm text-gray-500 hover:text-[#448834] transition-colors"
-                      >
-                        Tüm Hizmetler →
-                      </Link>
+                      {l.to && (
+                        <Link
+                          to={l.to}
+                          onClick={() => setOpen(false)}
+                          className="text-sm text-gray-500 hover:text-[#448834] transition-colors"
+                        >
+                          Tüm Hizmetler →
+                        </Link>
+                      )}
                       {l.dropdown.map((group) => (
                         <div key={group.category}>
                           <p className="text-[10px] font-bold text-[#448834] uppercase tracking-widest mb-1.5">
